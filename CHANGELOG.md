@@ -2,6 +2,15 @@
 
 All version entries below describe the source/package history; Marketplace publication dates are not asserted.
 
+## v0.3.2 — Getting started and feature discovery
+
+- Added a detailed setup guide, zero-error baseline example, nonzero baseline example, dashboard walkthrough and troubleshooting for missing commands.
+- Added a dedicated supported-languages section, full command and settings reference, and more detailed feature instructions.
+- Explicitly exposed all 25 public commands in the Command Palette; retained the internal Open Problem command for tree navigation. Added explicit command activation events.
+- Added an Open Dashboard action to the successful baseline-capture notification. The dashboard toolbar command remains available before and after capturing a baseline.
+- Added public GitHub repository, homepage and issue links; Marketplace documentation uses HTTPS image URLs for the repository's existing preview paths.
+- No changes to diagnostic identity, fix rules, history storage or settings defaults. The earlier report of missing dashboard commands requires a real VS Code installation check; the exact cause has not been established.
+
 ## v0.3.1 — Visual documentation and release history
 
 ### ✨ Improved
