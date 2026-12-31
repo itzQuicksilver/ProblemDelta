@@ -1,0 +1,153 @@
+{
+  "name": "problemdelta",
+  "displayName": "ProblemDelta",
+  "description": "Find new errors and warnings after AI edits or refactors. Compare live VS Code diagnostics against a local baseline.",
+  "version": "0.1.0",
+  "publisher": "Quicksilver",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Linters",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "diagnostics",
+    "problems",
+    "baseline",
+    "regression",
+    "ai coding",
+    "refactor"
+  ],
+  "icon": "media/icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "problemdelta.capture",
+        "title": "Capture Baseline",
+        "category": "ProblemDelta",
+        "icon": "$(bookmark)"
+      },
+      {
+        "command": "problemdelta.show",
+        "title": "Show Changes",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.copy",
+        "title": "Copy Regression Report",
+        "category": "ProblemDelta",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "problemdelta.refresh",
+        "title": "Refresh Comparison",
+        "category": "ProblemDelta",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "problemdelta.clear",
+        "title": "Clear Baseline",
+        "category": "ProblemDelta",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "problemdelta.open",
+        "title": "Open Problem",
+        "category": "ProblemDelta"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "problemdelta",
+          "title": "ProblemDelta",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "problemdelta": [
+        {
+          "id": "problemdelta.results",
+          "name": "Diagnostic Changes"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "problemdelta.results",
+        "contents": "Capture the current Problems list before editing.\n[Capture Baseline](command:problemdelta.capture)\nWait for your language servers to finish checking first.",
+        "when": "!problemdelta.hasBaseline"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "problemdelta.open",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "problemdelta.capture",
+          "when": "view == problemdelta.results",
+          "group": "navigation@1"
+        },
+        {
+          "command": "problemdelta.refresh",
+          "when": "view == problemdelta.results",
+          "group": "navigation@2"
+        },
+        {
+          "command": "problemdelta.copy",
+          "when": "view == problemdelta.results && problemdelta.hasBaseline",
+          "group": "navigation@3"
+        },
+        {
+          "command": "problemdelta.clear",
+          "when": "view == problemdelta.results && problemdelta.hasBaseline",
+          "group": "actions@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ProblemDelta",
+      "properties": {
+        "problemdelta.includeWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show warnings as well as errors. The baseline always captures both."
+        },
+        "problemdelta.showExisting": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show pre-existing diagnostics in the sidebar."
+        },
+        "problemdelta.refreshDelay": {
+          "type": "number",
+          "default": 400,
+          "minimum": 100,
+          "maximum": 3000,
+          "description": "Milliseconds to wait after diagnostic updates before refreshing the comparison."
+        }
+      }
+    }
+  }
+}
