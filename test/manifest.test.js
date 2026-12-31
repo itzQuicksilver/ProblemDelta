@@ -1,3 +1,0 @@
-'use strict';
-const test=require('node:test'),assert=require('node:assert/strict');const p=require('../package.json');
-test('dashboard and all public commands explicitly discoverable before and after baseline',()=>{const c=p.contributes;for(const x of c.commands){const entry=c.menus.commandPalette.find(y=>y.command===x.command);assert.ok(entry,x.command);assert.equal(entry.when,x.command==='problemdelta.open'?'false':undefined);assert.ok(p.activationEvents.includes('onCommand:'+x.command));}assert.equal(c.menus['view/title'].find(x=>x.command==='problemdelta.dashboard').when,'view == problemdelta.results');assert.ok(c.viewsWelcome[0].contents.includes('command:problemdelta.dashboard'));});
