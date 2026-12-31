@@ -1,0 +1,369 @@
+{
+  "name": "problemdelta",
+  "displayName": "ProblemDelta — Debugging Companion",
+  "description": "Detect new errors, understand diagnostics, preview fixes and track project health. Lightweight, local and privacy-first.",
+  "version": "0.3.1",
+  "publisher": "Quicksilver",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization",
+    "Linters"
+  ],
+  "keywords": [
+    "diagnostics",
+    "error tracker",
+    "warnings",
+    "problems",
+    "regression",
+    "baseline",
+    "ai coding",
+    "refactor",
+    "debugging",
+    "code quality"
+  ],
+  "icon": "media/icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Diagnostic comparison works; Smart Fix, Git and automatic terminal monitoring require workspace trust."
+    },
+    "virtualWorkspaces": false
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "problemdelta.capture",
+        "title": "Capture Baseline",
+        "category": "ProblemDelta",
+        "icon": "$(bookmark)"
+      },
+      {
+        "command": "problemdelta.show",
+        "title": "Show Changes",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.copy",
+        "title": "Copy Regression Report",
+        "category": "ProblemDelta",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "problemdelta.refresh",
+        "title": "Refresh Comparison",
+        "category": "ProblemDelta",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "problemdelta.clear",
+        "title": "Clear Baseline",
+        "category": "ProblemDelta",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "problemdelta.open",
+        "title": "Open Problem",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.next",
+        "title": "Next New Problem",
+        "category": "ProblemDelta",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "problemdelta.previous",
+        "title": "Previous New Problem",
+        "category": "ProblemDelta",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "problemdelta.dashboard",
+        "title": "Open Dashboard",
+        "category": "ProblemDelta",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "problemdelta.explain",
+        "title": "Explain New Problem",
+        "category": "ProblemDelta",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "problemdelta.prompt",
+        "title": "Copy AI Fix Prompt",
+        "category": "ProblemDelta",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "problemdelta.fix",
+        "title": "Preview Smart Fix",
+        "category": "ProblemDelta",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "problemdelta.undo",
+        "title": "Undo Last Smart Fix",
+        "category": "ProblemDelta",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "problemdelta.verify",
+        "title": "Verify Last Fix",
+        "category": "ProblemDelta",
+        "icon": "$(check)"
+      },
+      {
+        "command": "problemdelta.mode",
+        "title": "Switch Explanation Mode",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.focus",
+        "title": "Toggle Focus Mode",
+        "category": "ProblemDelta",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "problemdelta.checkpoint",
+        "title": "Save Checkpoint",
+        "category": "ProblemDelta",
+        "icon": "$(bookmark)"
+      },
+      {
+        "command": "problemdelta.restore",
+        "title": "Restore Checkpoint",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.export",
+        "title": "Export Report",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.ignore",
+        "title": "Ignore New Diagnostic",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.unignore",
+        "title": "Reset Ignored Diagnostics",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.git",
+        "title": "Checkpoint Before Git Change",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.terminal",
+        "title": "Analyze Terminal or Test Output",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.terminalBaseline",
+        "title": "Set Terminal Output Baseline",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.terminalClear",
+        "title": "Clear Terminal Output",
+        "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.clearHistory",
+        "title": "Clear History and Checkpoints",
+        "category": "ProblemDelta"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "problemdelta",
+          "title": "ProblemDelta",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "problemdelta": [
+        {
+          "id": "problemdelta.results",
+          "name": "Diagnostic Changes"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "problemdelta.results",
+        "contents": "Capture a baseline before you edit. Wait for language servers to finish checking first.\n[Capture Baseline](command:problemdelta.capture)\n[Open Dashboard](command:problemdelta.dashboard)",
+        "when": "!problemdelta.hasBaseline"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "problemdelta.open",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "problemdelta.dashboard",
+          "when": "view == problemdelta.results",
+          "group": "navigation@0"
+        },
+        {
+          "command": "problemdelta.capture",
+          "when": "view == problemdelta.results",
+          "group": "navigation@1"
+        },
+        {
+          "command": "problemdelta.refresh",
+          "when": "view == problemdelta.results",
+          "group": "navigation@2"
+        },
+        {
+          "command": "problemdelta.copy",
+          "when": "view == problemdelta.results && problemdelta.hasBaseline",
+          "group": "navigation@3"
+        },
+        {
+          "command": "problemdelta.clear",
+          "when": "view == problemdelta.results && problemdelta.hasBaseline",
+          "group": "actions@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "problemdelta.explain",
+          "when": "view == problemdelta.results && viewItem == newIssue",
+          "group": "inline"
+        },
+        {
+          "command": "problemdelta.fix",
+          "when": "view == problemdelta.results && viewItem == newIssue",
+          "group": "inline"
+        },
+        {
+          "command": "problemdelta.prompt",
+          "when": "view == problemdelta.results && viewItem == newIssue",
+          "group": "actions"
+        },
+        {
+          "command": "problemdelta.ignore",
+          "when": "view == problemdelta.results && viewItem == newIssue",
+          "group": "actions"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ProblemDelta",
+      "properties": {
+        "problemdelta.includeWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "⚠️ Show warnings as well as errors. The baseline always captures both."
+        },
+        "problemdelta.showExisting": {
+          "type": "boolean",
+          "default": false,
+          "description": "👀 Show existing and no-longer-reported diagnostics even in focus mode."
+        },
+        "problemdelta.refreshDelay": {
+          "type": "number",
+          "default": 400,
+          "minimum": 100,
+          "maximum": 3000,
+          "description": "⏱️ Milliseconds to wait after diagnostic updates before refreshing the comparison."
+        },
+        "problemdelta.highlight": {
+          "type": "boolean",
+          "default": true,
+          "description": "🎨 Highlight newly reported diagnostic lines and overview ruler marks."
+        },
+        "problemdelta.inlineMessage": {
+          "type": "boolean",
+          "default": true,
+          "description": "💬 Show diagnostic message after the affected line."
+        },
+        "problemdelta.fileIndicators": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show new diagnostic counts in Explorer file decorations."
+        },
+        "problemdelta.notifications": {
+          "type": "boolean",
+          "default": false,
+          "description": "🔔 Notify when new error diagnostics appear after baseline."
+        },
+        "problemdelta.autoBaseline": {
+          "type": "boolean",
+          "default": false,
+          "description": "🎯 Capture last observed diagnostics on first workspace edit if no baseline exists; wait for language tools first."
+        },
+        "problemdelta.gitCheckpoints": {
+          "type": "boolean",
+          "default": false,
+          "description": "🔀 Save a best-effort checkpoint of last observed diagnostics when Git HEAD changes."
+        },
+        "problemdelta.terminalMonitoring": {
+          "type": "boolean",
+          "default": false,
+          "description": "🖥️ Opt in to pattern analysis of supported integrated terminal command output. Keeps matched lines in memory only. Requires shell integration and supporting VS Code version."
+        },
+        "problemdelta.autoSessionCheckpoint": {
+          "type": "boolean",
+          "default": false,
+          "description": "🔖 Save a best-effort diagnostic checkpoint on the first edit of each VS Code extension session if a baseline exists."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "problemdelta.next",
+        "key": "alt+shift+f8",
+        "when": "editorTextFocus && problemdelta.hasBaseline"
+      },
+      {
+        "command": "problemdelta.previous",
+        "key": "alt+shift+f7",
+        "when": "editorTextFocus && problemdelta.hasBaseline"
+      }
+    ],
+    "colors": [
+      {
+        "id": "problemdelta.errorBackground",
+        "description": "Background for newly reported errors.",
+        "defaults": {
+          "dark": "#D94B4B20",
+          "light": "#D94B4B18",
+          "highContrast": "#D94B4B30",
+          "highContrastLight": "#D94B4B30"
+        }
+      },
+      {
+        "id": "problemdelta.warningBackground",
+        "description": "Background for newly reported warnings.",
+        "defaults": {
+          "dark": "#D5A13B20",
+          "light": "#D5A13B18",
+          "highContrast": "#D5A13B30",
+          "highContrastLight": "#D5A13B30"
+        }
+      }
+    ]
+  }
+}
