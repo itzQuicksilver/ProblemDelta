@@ -1,0 +1,35 @@
+# ProblemDelta 0.4.2 — Release candidate verification
+
+## Build provenance
+
+This patch is built from the prior 0.4.0 release candidate and the original 0.3.2 VSIX supplied by the project owner. The original 0.3.2 archive passed integrity checks. All five packaged media files (PNG icon, Activity Bar SVG, and three preview images) were restored directly, byte-for-byte. The original licence and earlier changelog entries were copied from the supplied archive. The extension ID, publisher, display name and Activity Bar container match the original package; all original command IDs and setting keys are still declared. The original 0.3.2 preview images are retained as historical references, not as current screenshots. The upgraded dashboard remains theme-aware with its v0.4.0 functionality, not the old dashboard implementation. The v0.4.0 candidate was originally reconstructed from public source; this patch does not claim a complete upstream source checkout.
+
+## Automated checks
+
+Node.js v22.16.0; bundled TypeScript 5.8.3. `npm test`: **53 tests passed, zero failures**. Includes Neutral identifier-typo prediction and alternative edits, Python traceback mapping, representative Node.js/Rust/Go/MSVC/GCC/Java/C#/PHP/Ruby/Dart/SQL/test/npm output, ANSI stripping, secret redaction, fallback exit code, structured prompts, JSON syntax and duplicate keys, JS/TS parser, static risk examples, unknown diagnostic fallback, baseline multiset identity, cross-source correlation, source delta, quiet defaults, manifest and asset references, webview script parsing/CSP, and mocked host activation with automatic baseline and quiet code-action behavior. Added privacy regression checks for protected paths, embedded credentials, migration filtering, and zero source-text accesses for a protected open/saved/edited file during activation and explicit preflight. Added hash checks for all original assets, exact older changelog suffix, and current version labels.
+
+## Remaining manual verification before publication
+
+- Install the supplied VSIX in a separate VS Code profile and verify activation. Official `@vscode/vsce` and VS Code desktop were unavailable, so the supplied archive uses a locally assembled standard VSIX layout; it is not certified by the official packager.
+- Verify upgrade from 0.3.2, old workspace baseline migration, existing settings overrides and all original UI workflows. Legacy history migration is partial; old baseline and diagnostic checkpoints are migrated, matching baseline ignores where possible, not the full historical timeline.
+- Verify native lightbulb, provider code actions, actual diff/confirmation, recovery, workspace trust and source-version conflict guards in a real extension host.
+- Verify automatic capture with PowerShell, Bash and other supported shells; test multiple workspace folders, repeated failures and missing shell integration. Test Java source path mapping, remote workspaces and tasks separately.
+- Verify real sidebar/dashboard rendering, project selector, settings, reset and restart persistence, and performance with very large workspaces. Archived statistics are best-effort and not a coordinated live multi-window monitoring service.
+- Verify accessibility and real-world theme rendering before release. Original packaged media have already been verified byte-for-byte.
+
+## Scope and limits
+
+- 112 explanation categories are not 112 complete analyzers or 112 automatic corrections. All reported provider errors/warnings remain visible, with generic guidance for unmatched categories. The bundled parser adds JS/TS syntax recognition, while other language predictions are deliberately bounded heuristics. Comprehensive semantic coverage depends on installed compilers/language services. No tool can predict all runtime errors. The source analysis scans observed open/saved files, not a complete project-wide index.
+- Runtime monitoring observes new shell-integrated terminal commands, not arbitrary historical terminal scrollback or all debug/test output. It does not execute commands. Failures that lack a recognized message still produce a nonzero-exit record when the exit code is known. Unmapped multi-root output may require a manual project choice. Terminal failures are historical records, not necessarily active unresolved failures.
+- Severity and root-cause groups are estimates, not verified classifications. Duplicate correlation is conservative; counts for overlapping evidence sources can differ from unique issue totals. Recurrence is best-effort.
+- Local recovery covers eligible previously observed source revisions only, not a full Git replacement or atomic whole-project backup. Source versions are bounded and local, not encrypted. Mandatory protected-path checks run before source reads; recognizable embedded credentials are screened before snapshots are retained. Existing protected snapshots are removed from active stored recovery records on activation. This is not secure disk erasure, does not evaluate arbitrary Git ignore rules, and some secrets can escape detection. Changes originating outside ProblemDelta are not identified as AI-generated. Save-change line counts are based on changed spans, not a complete semantic diff. Recovery requires user confirmation and can be disabled.
+- Quiet mode does not disable other extensions' squiggles or notifications. Existing explicit user/workspace settings may override the new defaults. The extension does not block Run commands or guarantee analysis immediately before an arbitrary execution; save or use Preflight Scan first.
+- No AI API, external inference, telemetry, automatic browser search, dependency installation, or automatic source correction. Explicit online search opens the default browser to Google with reviewed terms. Review any copied prompt or report before sharing.
+
+## Publication status
+
+Not published. This is an installable-format local candidate pending real VS Code installation/acceptance and official packaging checks. Both source ZIP and VSIX contain the same extension implementation and updated documentation. The source ZIP additionally contains development tests and packaging script.
+
+## Documentation refresh (v0.4.2)
+
+The new public README is written for first-time users. It uses neutral demonstration data and removes the private local test example and release-candidate notice from the customer-facing copy. All historical changelog entries and five original branding/preview assets are preserved. Current dashboard/sidebar captures use the actual webview implementation with demonstration state; native Quick Fix is illustrated from the registered menu labels and the AI prompt graphic uses actual local prompt text. The captures are not a desktop VS Code installation test. Runtime logic is unchanged; only the dashboard version string, manifest version, documentation, sample images and equivalent test fixtures changed. New HTTPS raw image links require the source to be pushed to main. Official packaging and real VS Code validation remain outstanding.

@@ -1,97 +1,256 @@
 # 🔺 ProblemDelta — Debugging Companion
 
 **🔍 Detect. 🎯 Highlight. 💡 Understand. 🛠️ Fix.**  
-By Quicksilver · Lightweight · Privacy-first · Free · Local processing
+By Quicksilver · Free · Privacy-first · Local processing · **v0.4.2**
 
-[Install from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta) · [GitHub source](https://github.com/itzQuicksilver/ProblemDelta) · [Report a bug](https://github.com/itzQuicksilver/ProblemDelta/issues)
+**🔮 Predict before you run. 🖥️ Understand runtime failures. 🛡️ Recover with confidence.**
 
-ProblemDelta helps you find the problems introduced by your latest coding changes instead of sorting through every existing warning or error. It compares the diagnostics reported by VS Code with a saved **baseline**, highlights what is new, explains common errors and offers reviewable corrections. No AI account or paid API is required.
+[📥 Install from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta) · [🐙 GitHub source](https://github.com/itzQuicksilver/ProblemDelta/) · [📦 Releases](https://github.com/itzQuicksilver/ProblemDelta/releases) · [🐛 Report a bug](https://github.com/itzQuicksilver/ProblemDelta/issues) · [✨ Features](https://github.com/itzQuicksilver/ProblemDelta/blob/main/FEATURES.md) · [📜 Changelog](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CHANGELOG.md)
+
+Ever changed a few lines of code and suddenly found dozens of errors? Or had a program crash in the terminal even though your editor looked fine? **ProblemDelta helps you figure out what changed, what went wrong and what you can do next — without leaving VS Code.**
+
+Built for students learning their first programming language, independent developers building their own projects, and experienced developers maintaining existing codebases. ProblemDelta combines the diagnostics your editor already reports with local checks, supported runtime output, explanations and reviewable fixes. It works locally without an AI account, API key or subscription.
+
+![Original ProblemDelta logo](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/icon.png)
+
+## ✨ What can ProblemDelta do for you?
+
+| When you… | ProblemDelta helps you… |
+|---|---|
+| 🎯 Join a project with existing errors | Separate old issues from newly introduced ones using a baseline. |
+| 🔮 Finish editing a file | Check selected likely failures before running, without extra typing-time interruptions. |
+| 🖥️ Encounter a terminal crash | Read supported execution output, identify recognizable errors and find the relevant source location. |
+| 💡 Don't understand an error | See probable causes, investigation steps and reviewable correction candidates. |
+| 🤖 Need outside help | Create a detailed AI debugging prompt or review an online search query. |
+| ♻️ Make a change that goes wrong | Compare earlier captured file revisions and restore eligible source after reviewing a diff. |
+| 📊 Work across different projects | View project-specific counts, history and last-known summaries in one dashboard. |
+
+## 📊 Meet your dashboard
+
+![ProblemDelta dashboard showing project tabs, counts, distribution and timeline](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-dashboard.png)
+
+*Current dashboard webview rendered with demonstration data. Actual colours follow your VS Code theme.*
+
+## 🧭 Meet your sidebar
+
+The Activity Bar icon opens ProblemDelta's sidebar. It is a compact workspace companion: see counts and readiness, capture a baseline, perform a preflight scan and open the full dashboard. Its tabs let you investigate problems and runtime records without switching away from your editor.
+
+![Current sidebar showing baseline readiness and problem distribution](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-sidebar.png)
+
+![Current sidebar Smart Fix tab with an expanded example issue](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-sidebar-fix.png)
+
+*Current sidebar webviews rendered with sample data. These and the dashboard captures are browser-rendered previews of the extension's own UI, not screenshots from a live VS Code installation.*
+
+## 🆕 What’s new in v0.4.2
+
+This documentation update makes the advanced dashboard, sidebar, native Quick Fix, runtime, recovery and privacy workflows easier to discover for first-time users. The original logo, Activity Bar icon, and existing debugging features are unchanged. See the [full changelog](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CHANGELOG.md) for earlier versions.
+
+## 🔒 Safety & Privacy — Your code stays on your device
+
+ProblemDelta's analysis, error explanations, predictions, Smart Fix suggestions and recovery operate locally. **No AI API, API key, subscription, telemetry or automatic source upload is required or built in.**
+
+**Sensitive files are excluded by design.** ProblemDelta checks the file path before opening or reading source text for its own analysis, change tracking or recovery. Recognized protected files are not copied into recovery snapshots, even when backups are enabled. Examples include:
+
+- `.env` and variants such as `.env.local`, `.env.production` and `.env.example`;
+- `.gitignore`, Git metadata, `.git-credentials` and common credential/config files;
+- `secrets.json`, `credentials.json`, common API-key, password, token and service-account filenames;
+- SSH/private keys, certificates, password vault files, and recognized sensitive directories such as `.ssh`, `.aws` and `.git`.
+
+These exclusions are mandatory and cannot be disabled in Settings. Otherwise eligible source revisions are also screened for recognizable credential patterns before recovery storage. Previously saved snapshots matching the filter are discarded from ProblemDelta's active stored recovery records on activation.
+
+Recovery is optional, bounded and local; ordinary eligible source snapshots are **not encrypted**. Turn off Recovery Snapshots and Change Tracking if you do not want source revision tracking, and use Clear History / Recovery to remove stored snapshots for the selected project. These safeguards do not guarantee detection of every secret hidden in ordinary source code, do not securely erase historical operating-system backups, and do not interpret every project's `.gitignore` rules. The filename `.gitignore` itself is protected.
+
+Terminal monitoring processes supported command output locally, which may contain sensitive information printed by your own commands. It is not a guarantee that every secret in terminal output will be recognized. The AI prompt generator never contacts an AI service; optional code context and browser searches are explicitly user-initiated. Review generated prompts, copied reports and search terms before sharing them with any third party.
 
 ## 🚀 Start here — how to use ProblemDelta in five minutes
 
-### 1. Install the extension and open a project folder
+### 📥 1. Install and open a project folder
 
-- In VS Code, click Extensions on the left (`Ctrl+Shift+X` on Windows/Linux, `Cmd+Shift+X` on macOS). Search for **ProblemDelta** by **Quicksilver**, install it and reload if requested. If you have a VSIX file, choose Extensions → `…` → **Install from VSIX** instead.
-- Click **File → Open Folder**. Choose the folder containing your code, not just a single `.py`, `.js` or other file. Click **Select Folder** or **Open**. The Explorer on the left should now list your project files. If VS Code asks about workspace trust, trust only folders you know are safe; basic tracking also works in restricted mode.
-- Open a source file in that folder. Make sure VS Code recognises its language (look at the language indicator at the bottom right). For Python, install the Python extension and Pylance if needed; for JavaScript/TypeScript the built-in language support is usually sufficient.
+- In VS Code, click **Extensions** (`Ctrl+Shift+X` on Windows/Linux, `Cmd+Shift+X` on macOS). Search for **ProblemDelta** by **Quicksilver**. For a local release, select `…` → **Install from VSIX** and choose the downloaded file. Use VS Code 1.93 or newer.
+- Click **File → Open Folder** and select the folder containing your code. Trust only folders you know are safe. Basic read-only analysis is available without trust; terminal monitoring, source snapshots and edits require trust.
+- Open a source file and check the language indicator. Install the usual language extension if needed (see the language table below). ProblemDelta augments these tools rather than replacing them.
 
-### 2. Let VS Code check your code first
+### 🔍 2. Let your language tools get ready
 
-Open **View → Problems** (Windows/Linux: `Ctrl+Shift+M`, macOS: `Cmd+Shift+M`). Wait until the language server finishes starting and checking. This panel is the list ProblemDelta uses. A project with zero errors is fine; zero problems may also mean the language provider has not checked the file yet. Open relevant files and verify that the provider is active.
+Open **View → Problems** (`Ctrl+Shift+M` on Windows/Linux, `Cmd+Shift+M` on macOS). Wait until the language server has finished checking. A clean project is fine; zero reported problems can also mean a checker has not finished or is unavailable.
 
-### 3. Capture your baseline BEFORE editing
+### 🎯 3. Let ProblemDelta capture a baseline automatically
 
-A baseline is a snapshot of the errors and warnings VS Code reports now. It is not a saved copy of your files, a Git commit or a test run. It can contain zero or many problems.
+Click the original ProblemDelta icon in the Activity Bar. An initial baseline is captured after a short initialization delay or before the first observed edit, whichever comes first. A zero-error baseline is valid. If a language server starts later, use **Capture baseline** once its initial checks finish. Reopening a project does not silently replace its existing baseline.
 
-**Option A — sidebar (recommended for new users):**
+Prefer to capture manually? Use the sidebar's **Capture baseline** button, or search **ProblemDelta: Capture / Reset Baseline** in the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
 
-1. Click the ProblemDelta icon in the left Activity Bar (the vertical strip with Explorer and Search). If it is hidden, right-click the Activity Bar and enable ProblemDelta, or search `View: Show ProblemDelta` in the Command Palette.
-2. In **Diagnostic Changes**, click **Capture Baseline**. You can also click the bookmark icon in its toolbar.
-3. If you have no reported problems, the dialog says “No diagnostics reported. Wait for language servers to finish. Capture empty baseline?” Choose **Capture empty baseline** if the language tools are ready.
-4. You should see “ProblemDelta: Captured 0 diagnostics. Baseline is ready.” (or the number of diagnostics captured). The bottom status bar now shows `0E 0W · Delta` and the sidebar shows the number of new, existing and no-longer-reported diagnostics. This confirms the baseline is set.
+### 📊 4. Open the dashboard — even with zero errors
 
-**Option B — Command Palette:** Press `Ctrl+Shift+P` (`Cmd+Shift+P` on Mac), type `ProblemDelta: Capture Baseline`, select the command and press Enter. Confirm the empty-baseline dialog if needed.
+Click **Open Dashboard** in the sidebar or run **ProblemDelta: Open Dashboard** from the Command Palette. The dashboard opens in its own editor tab. Keep it open beside your code to see problem counts, graph history, runtime records and project readiness. The project selector lets you switch between open projects and last-known summaries.
 
-**Option C — status bar:** Before a baseline exists, click **ProblemDelta: Set baseline** along the bottom of VS Code. After capture, the status bar shows new diagnostic counts instead. Clicking those counts opens the changes view.
+### 🛠️ 5. Save, investigate and verify
 
-### 4. Open the dashboard — even when the baseline contains zero errors
+Save a file to run bounded local prediction; use **Preflight scan** when you want an explicit check before running. ProblemDelta is quiet while you type by default and does not block execution. Open an issue, review the cause, try **Preview fix**, and run your own tests to verify the correction. If no suitable fix exists, use **AI prompt** or **Search online**.
 
-After capturing a baseline, click **Open Dashboard** in the success notification. If the notification has closed, press `Ctrl+Shift+P` / `Cmd+Shift+P`, type `ProblemDelta: Open Dashboard`, and press Enter. Or click the dashboard icon in the Diagnostic Changes toolbar (hover over it to see its tooltip; check the toolbar overflow menu if the panel is narrow).
+> 💡 **Already using ProblemDelta?** Your existing explicit VS Code settings still take precedence. Open Settings to check automatic capture, existing-problem assistance and quiet editing after updating.
 
-The dashboard opens in an editor tab titled **ProblemDelta Dashboard**. A clean project starts with zero new errors, warnings and indentation issues. You do not have to add an error before opening the dashboard. Keep the dashboard open while editing; its statistics refresh as VS Code reports changes. You can also drag the dashboard tab to a second editor group for side-by-side viewing.
+## 🎯 What is a baseline and why does it matter?
 
-![Dashboard showing counts, history, timeline and file health](media/previews/dashboard.png)
+A baseline is a reference set of reported editor errors and warnings. It is not a copy of the source or a promise of correctness. For example, if a project starts with ten reported diagnostics and a change introduces two more, the dashboard distinguishes the ten existing observations from the two new ones. Existing observations remain selectable for explanations and fixes. If a diagnostic disappears, the dashboard says *no longer reported* rather than *fixed* until you verify behavior yourself.
 
-*Example rendered from the dashboard layout with sample data; your actual counts and theme will differ.*
+Each open workspace folder has its own baseline. Reopening a known folder does not overwrite its baseline. Archived project summaries are local, bounded and labelled last-known, not live. A different workspace arrangement can have different local baseline storage.
 
-### 5. Try a safe example in a scratch file
-
-Create a new file named `demo.py` inside a scratch project folder with Python/Pylance active. Add this working line and save it:
-
-```python
-print("Hello")
-```
-
-Wait for Problems to show no syntax errors, then capture a baseline using Step 3. Change the line to the following (deliberately missing its closing parenthesis):
-
-```python
-print("Hello"
-```
-
-Wait for the Python language checker. Do **not** capture a new baseline yet. A new diagnostic should appear in the ProblemDelta sidebar; the affected line should be highlighted and the dashboard's new-error count should increase. The exact wording and number of diagnostics depend on your provider.
-
-Click the diagnostic to jump to the line. Right-click the diagnostic and choose **Explain New Problem** to see an explanation, or **Copy AI Fix Prompt** to request help from an AI assistant. To correct this particular example manually, restore the closing parenthesis:
-
-```python
-print("Hello")
-```
-
-After the checker refreshes, the new diagnostic should disappear. The dashboard history records the change. This demonstrates that a reported problem disappeared; it does not prove the entire program works.
-
-### What if my project already has errors?
-
-Suppose VS Code reports 4 errors and 2 warnings when you capture the baseline. You then introduce another error. VS Code may show 7 total problems, but ProblemDelta reports the 1 newly introduced error (assuming the earlier 6 remain unchanged). Fix the new error and the new count returns to zero. The 6 original problems are still there. To see existing and no-longer-reported problems, run **Toggle Focus Mode** or enable **Show Existing** in settings.
-
-| Situation | What you should do |
+| Situation | What to do |
 | --- | --- |
-| Starting a new coding task | Capture a baseline before changing code. |
-| Making several edits in the same task | Keep the same baseline; it updates the comparison automatically. |
-| Seeing new errors | Review and fix them; do not reset the baseline to hide them. |
-| Wanting to preserve a comparison for later | Save a named checkpoint before replacing the baseline. |
-| Beginning another task | Capture a new baseline and confirm Replace if prompted. |
-| Closing/reopening VS Code | Reopen the same workspace; the baseline persists locally. |
+| Starting work in a new folder | Let automatic baseline capture run; confirm language tools are ready. |
+| Project already has errors | Select Existing in Problems; get explanations and fixes without resetting the baseline. |
+| Editing the same task | Keep the baseline; use save-time analysis and Preflight scan. |
+| An expected diagnostic is distracting | Ignore that occurrence or category; unignore when needed. |
+| Starting a fresh task | Use Capture / Reset Baseline, or reset dashboard history separately. |
+| Reopening a project | Existing local baseline and retained history are reused. |
+
+## ✨ Features and how to use them
+
+### 📊 1. Code health dashboard & multiple projects
+
+**When it helps:** You maintain a website and a separate backend. Switch to the project you are working on instead of treating every issue as part of the same codebase. Use All projects for a summary.
+
+**How to use:** Click Open Dashboard in the sidebar. Choose a project, then select a tab below.
+
+| Tab | What you can do |
+|---|---|
+| Overview | Review live and last-known project totals, distribution and timeline, readiness, baseline status and manual preflight. |
+| Problems | Explore new, existing, predicted, ignored and disappearing observations; search, filter and group possible common causes. |
+| Smart Fix | Review cause-specific hints, local edit candidates, provider quick fixes, AI prompts and online search. |
+| Runtime | Read recorded failures, exit status and source locations when available; paste logs, set an output baseline or clear records. |
+| History | See saved source-change summaries, current diagnostic counts, and diagnostic timeline. Origin of external edits is not known. |
+| Recovery | Review before/after diffs for bounded local file revisions, undo a Smart Fix, or manage diagnostic checkpoints. |
+| Settings | Enable or disable features, reset tracking, export reports and clear stored history. |
+
+Select **All projects** or a specific project from the selector. Archived projects display only their last-known statistics. Open the actual project to inspect or change its current source.
+
+### 🧭 2. Navigate, focus, ignore & classify
+
+**When it helps:** A project has several existing warnings, but you want to concentrate on a newly reported error or a recurring failure.
+
+Open **Problems**, search for a file or error message, and filter by severity or evidence source. Use **Open** to jump to a mapped source line. **Toggle focus** emphasizes new observations; use the Existing filter or Smart Fix tab to work on earlier problems. **Ignore** hides a selected occurrence in ProblemDelta; **Ignore category** hides matching diagnostic types. Unignore them later without changing your source or suppressing VS Code's own diagnostics.
+
+Estimated impact and evidence labels help distinguish confirmed runtime failures from potential risks. Related observations can be grouped by probable root cause, with duplicate evidence correlation and recurrence tracking. These estimates help prioritize investigation; they are not guarantees.
+
+### 🧠 3. Beginner & Developer explanations
+
+**When it helps:** A compiler reports an undefined name or a missing dependency and you are unsure what to investigate first. The explanation distinguishes likely causes from confirmed evidence.
+
+Use **Explain** on a new, existing, predicted or runtime problem. Switch explanation mode for plain-language guidance or additional technical diagnostic information. The offline rule catalog supplies probable causes, investigation steps and verification advice for 112 categories; unmatched messages receive general guidance instead of an invented correction.
+
+### 💡 4. Smart Fix — preview, apply, undo and verify
+
+**When it helps:** A misspelled identifier or an extra comma causes a failure. Rather than guessing what to replace, inspect a suggested edit and verify it yourself.
+
+On a saved affected line, press **Ctrl+.** (macOS: Cmd+.) or use the native lightbulb if VS Code displays it. ProblemDelta contributes actions to preview a fix, explain the cause, copy a detailed AI prompt, search online or ignore the observation. It does not guarantee an icon at every cursor location; VS Code controls the menu.
+
+The local rule engine proposes small edits in selected cases (spelling, indentation, whitespace, Python block punctuation, strict JSON trailing commas, selected HTML/CSS/YAML cases). Existing language providers can supply further single-file text edits. Commands, resource operations and multi-file provider edits are not applied by ProblemDelta. Every correction is previewed in a diff and confirmed. If the source changes while reviewing, the correction is refused. Use Ctrl+Z, Undo Last Smart Fix or a recovery snapshot as appropriate. Recheck diagnostics and run focused tests; no test is run automatically.
+
+
+![Current Smart Fix view showing a generic name mismatch, probable cause, investigation steps and available actions](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-smart-fix.png)
+
+*Current Smart Fix webview, rendered using a neutral sample issue produced by the local prediction engine.*
+
+![Original Smart Fix illustrated walkthrough](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/smart-fix.png)
+
+*Original v0.3.2 Smart Fix illustration, retained unchanged to show the familiar explanation, preview and undo workflow. Earlier editor decorations and dialogs differ from the quiet defaults in v0.4.2.*
+
+#### 💡 Native VS Code Lightbulb / Quick Fix
+
+Place the cursor on a saved line with a ProblemDelta observation and press **Ctrl+.** (Windows/Linux) or **Cmd+.** (macOS). The native Quick Fix menu can offer ProblemDelta actions alongside actions from your usual language extension. Choose **ProblemDelta: Preview Smart Fix** to review a correction rather than applying one immediately. If no edit is suitable, choose Explain probable cause, Copy detailed AI prompt, Search for this error or Ignore this issue.
+
+![Illustrated native Quick Fix menu with the five ProblemDelta action labels](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-lightbulb.png)
+
+*Illustrated native editor workflow using the actual action labels registered by ProblemDelta; not a live desktop screenshot. VS Code controls when the lightbulb is visible. Actions depend on the saved issue and enabled settings.*
+
+### 🤖 5. AI Fix Prompt & online search — no paid AI API
+
+**When it helps:** An unfamiliar framework exception has no reliable local edit. Instead of pasting an unexplained error into another service, start with a structured brief containing the available evidence and verification steps.
+
+Choose AI prompt on an issue. ProblemDelta composes a debugging brief from its actual error message, evidence type, provider/code, location, stack frame, exit status, locally inferred cause, candidate edits, related issues, investigation steps and specific verification advice. Optional nearby code is included only after you select that option. The prompt opens for review; explicitly copy it when ready. Paste it into your preferred AI assistant yourself. No model, subscription or network call is built in.
+
+For unknown errors, choose Search online. Review the proposed redacted query, then submit it to open your system's default browser. This sends the reviewed search terms to Google; it does not automatically upload a file or stack trace. Search is opt-in per action.
+
+
+![Original AI Fix Prompt illustrated workflow](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/ai-fix-prompt.png)
+
+*Original illustrated prompt workflow (v0.3.2). Current prompts add problem-specific evidence, locally inferred causes, alternative fixes and verification guidance.*
+
+![Current offline prompt excerpt with evidence, probable cause and verification](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-ai-prompt.png)
+
+*Illustrated excerpt generated by the current local prompt engine, using demonstration data.*
+
+### 🖥️ 6. Runtime, terminal & stack traces
+
+**When it helps:** Your editor shows no problems but the application fails when you run it. Runtime records provide a separate source of evidence.
+
+**Use it:** Run a program in a supported VS Code integrated terminal in a trusted workspace. After execution ends, open the **Runtime** tab to inspect recorded failures, jump to a mapped source location, and review fixes or explanations. For missing automatic capture, copy the output and run **ProblemDelta: Analyze Terminal or Test Output**. Use **Clear runtime** or an output baseline to start a fresh comparison.
+
+![Runtime tab showing a Python NameError, exit code, stack frame and fix actions](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-runtime.png)
+
+*v0.4.2 webview rendered from actual dashboard code with a sample traceback parsed by the local terminal engine.*
+
+### 🧪 7. Test failures & dependency problems
+
+**When it helps:** A test suite reports a failed assertion or a build fails because a module cannot be found. Inspect the Runtime tab or paste the relevant output to get investigation guidance.
+
+Supported terminal output can reveal failed tests, compiler/linker failures and missing or incompatible dependencies. ProblemDelta matches recognized patterns, provides cause-specific investigation guidance and records nonzero exit status where available. It does not run tests, install packages, execute repair commands or provide complete test-framework integration.
+
+### 🔮 8. Predictive checks & quiet editing
+
+**When it helps:** You finish editing a configuration file or a source file and want a quick check before running it. Save and select Preflight scan. For example, selected checks can flag invalid JSON, JavaScript/TypeScript syntax, an obvious name mismatch or a literal zero denominator. Predictions are advisory, not a guarantee.
+
+Core features default to enabled. Extra highlights, inline messages and popup notifications default to off. Quiet Editing holds previously observed ProblemDelta diagnostics for dirty files until save or explicit preflight; normal language-provider squiggles are independent of ProblemDelta. Optional failure notifications are only for completed failed terminal commands. Existing explicit VS Code settings override new defaults; check the Settings tab after upgrading.
+
+Terminal monitoring observes bounded output of newly started shell-integrated commands in trusted workspaces. It cannot retroactively read all scrollback, capture every debugger/output channel, or guarantee coverage for shells and task runners lacking shell integration. Terminal matches stay in session memory; summaries contain counts. No source is executed or uploaded. See Safety & Privacy above for mandatory sensitive-file exclusions, local recovery storage and its limitations.
+
+### 🎨 9. Optional inline highlighting & alerts
+
+**When it helps:** You prefer to locate saved-file issues directly in a large editor window. Enable the optional settings only if they suit your workflow.
+
+Enable Highlight and Inline Message in Settings if you prefer visible saved-line decorations. These are deliberately off by default. Normal VS Code language-provider decorations are unaffected. Optional failure notifications concern completed terminal executions, not ongoing typing.
+
+### ♻️ 10. History, recovery & resets
+
+**When it helps:** You saved an edit that introduced new diagnostics, or pasted a suggested correction that did not work. Open History to review the changed lines/counts, or Recovery to preview an eligible earlier revision. Choose Preview / restore, inspect the diff and confirm only when you want the change.
+
+![Current History tab showing saved changes and diagnostic timeline](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-history.png)
+
+*Current History webview with sample revision data.*
+
+Snapshots retain up to 30 eligible observed file revisions per project, with a combined text limit of about 1.5 million characters and a 200,000-character per-file limit. They are not a complete backup. Restore opens a diff and requires confirmation; changes remain in the editor until saved. Undo Last Smart Fix refuses to overwrite later changes without a separate recovery review. Use Git and regular backups for reliable project-wide recovery.
+
+Reset Dashboard clears activity history and runtime records, preserving baseline, ignores and snapshots. Reset Baseline starts a new comparison. Reset Project resets current tracking and preserves source snapshots/checkpoints. Reset All clears archived summaries and resets open projects. Clear History / Recovery deletes the selected projects' saved history, diagnostic checkpoints and snapshots after confirmation. No reset deletes project source.
+
+
+![Recovery tab showing a captured file revision and preview restore action](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-recovery.png)
+
+*v0.4.2 dashboard rendered with an example recovery record; source restoration still requires review and confirmation.*
+
+### 🔀 11. Git checkpoints
+
+**When it helps:** Before merging a branch or refactoring, capture a diagnostic reference so you can compare reports afterward.
+
+Before a branch change or refactor, run **Checkpoint Before Git Change**. Automatic Git HEAD and first-edit session checkpoints are best-effort and configurable. A diagnostic checkpoint is a comparison reference, not a source backup. ProblemDelta never runs Git commands or pushes changes.
+
+### 📄 12. Reports & export
+
+**When it helps:** You want to record a problem for a teammate or document which diagnostics appeared after a change.
+
+Use **Export Report** or **Copy Regression Report** to review local problem information in Markdown or JSON. Review the content before sharing externally. No automatic upload takes place.
 
 ## 🌐 Supported languages
 
-ProblemDelta works with errors and warnings published to VS Code by language services. It is not a standalone compiler or debugger. Examples of compatible languages and providers (not an individually tested certification):
+Python, JavaScript, TypeScript, Java, C, C++, C#, Rust, Go, HTML, CSS, PHP, Ruby, Dart, JSON, YAML and SQL. JSX/TSX and JSONC editor IDs are also accepted variants. All reported VS Code errors/warnings can be tracked regardless of language; specialized local rules and predictions are limited to the documented categories. Full semantics, dependencies, framework-specific rules and project-wide compiler checks require the normal language tools. See [FEATURES.md](https://github.com/itzQuicksilver/ProblemDelta/blob/main/FEATURES.md) and the generated [rule catalog](https://github.com/itzQuicksilver/ProblemDelta/blob/main/RULE-CATALOG.md).
 
 | Language | Example diagnostic provider |
 | --- | --- |
 | 🐍 Python | Python / Pylance |
-| 🟨 JavaScript | Built-in JavaScript support, ESLint |
-| 🔷 TypeScript | Built-in TypeScript support, ESLint |
+| 🟨 JavaScript | Built-in JavaScript support / ESLint |
+| 🔷 TypeScript | Built-in TypeScript support / ESLint |
 | ☕ Java | Language Support for Java |
-| ⚙️ C / C++ | C/C++ extension or clangd |
+| ⚙️ C / C++ | C/C++ extension / clangd |
 | 🟣 C# | C# extension |
 | 🦀 Rust | rust-analyzer |
 | 🔵 Go | Go extension |
@@ -100,157 +259,60 @@ ProblemDelta works with errors and warnings published to VS Code by language ser
 | 💎 Ruby | Ruby LSP |
 | 🦋 Dart | Dart extension |
 | 📋 JSON / YAML | Built-in JSON support / YAML extension |
-| 🗃️ SQL and others | Any compatible diagnostic extension |
+| 🗃️ SQL | Compatible SQL dialect extension |
 
-Baseline comparison, highlighting, dashboard, history, navigation, checkpoints and report export work with compatible diagnostics across languages. Beginner explanations are pattern-based; Smart Fix has a narrow built-in Python rule plus eligible provider fixes. Terminal, test and dependency matching are experimental and not universal. Runtime errors that do not reach the Problems panel require separate output analysis.
+These are the same 17 target languages, grouped for readability, not individually certified full analyzers.
 
-## ✨ Features and how to use them
+## ⚙️ Settings — customise your experience
 
-### 🎯 1. Baseline and change tracking
-**Use it:** Follow the Start Here guide. Capture once before a task; compare as you edit. Use Refresh Comparison if a provider has updated its results but the sidebar seems stale. Clear Baseline removes the active comparison only.
+**When it helps:** Keep the parts of ProblemDelta you need and turn off the rest. For example, disable recovery if you prefer Git-only backups or turn off browser search while working offline.
 
-The active baseline survives restarts in workspace-local storage. ProblemDelta compares diagnostic identity (file, severity, source, code and message), ignoring line shifts and accounting for repeated messages. New means more instances of a diagnostic than at baseline; existing means a matching diagnostic was already reported; no longer reported means fewer instances are now reported. A renamed file, changed diagnostic wording or language-server restart can change the result. Only workspace errors and warnings are tracked; external files and hints/information are excluded.
-
-### 🎨 2. Inline highlighting, severity and overview ruler
-**Use it:** Capture a baseline, open a file with a newly reported issue, and look for the coloured line and Δ message. Hover over it to read the diagnostic. Warnings and errors have different colours.
-
-New errors use an error colour; warnings use a warning colour. The editor highlights affected lines and shows a short inline message. Hover over a highlight to read the diagnostic. Coloured marks on the overview ruler (beside the scrollbar, near the minimap) let you locate new issues in long files. VS Code does not expose a separate custom minimap overlay API; this is an overview-ruler implementation. Turn **Highlight** or **Inline Message** off in Settings to avoid conflicts with Error Lens or other extensions. Existing squiggles from the language provider remain unchanged.
-
-### 🧭 3. Navigate, focus and file health
-Expand a file in the sidebar and click a diagnostic to jump to its location. Use **Next New Problem** (`Alt+Shift+F8`) and **Previous New Problem** (`Alt+Shift+F7`) to cycle through new diagnostics; keyboard shortcuts can be reassigned. **Toggle Focus Mode** switches between new-only sidebar and all comparison groups. **Show Existing** overrides focus for historical groups. Explorer file badges show the new count (up to 99), if Explorer decorations are enabled. Right-click an issue and choose **Ignore New Diagnostic** to hide matching diagnostic identities until **Reset Ignored Diagnostics** or a new baseline. Ignore is only a display filter, not a suppression of the language provider. The status bar shows the visible new error and warning counts.
-
-### 💡 4. Beginner Mode and Developer Mode
-**Example:** An undefined `username` may mean you used a name before declaring it, or spelled it differently. Beginner mode suggests checking the declaration and spelling. Developer mode includes the original diagnostic metadata so you can investigate it.
-
-Right-click a new diagnostic → **Explain New Problem** (or run the command and choose an issue). Beginner Mode gives plain-language explanations and a practical suggestion; Developer Mode adds original provider, diagnostic code and column. **Switch Explanation Mode** changes the default. Explanations are offline templates, covering common indentation, missing names, imports, whitespace, punctuation, type errors, syntax and other common patterns. Unknown errors use a clearly identified generic explanation. No AI model or internet connection is involved.
-
-### 🛠️ 5. Smart Fix — preview, apply, undo and verify
-Right-click a new diagnostic → **Preview Smart Fix**. Choose a supported proposal, review the exact before/after line, and click **Apply correction** only if it is correct. Nothing is applied without confirmation. A narrow built-in Python rule handles unexpected leading indentation in isolated simple statements. Other small fixes (such as semicolons and spaces) depend on installed language-provider quick fixes: only single-line, single-text-edit proposals in the affected file are offered. Complex changes, command-based actions and uncertain built-in changes are not applied. Provider suggestions can still be wrong. A stale document or diagnostic cancels the operation. Use Ctrl+Z or **Undo Last Smart Fix** (only if no further document edit occurred). After the language tool refreshes, **Verify Last Fix** checks whether a matching diagnostic remains. Run your tests to confirm actual correctness. Workspace trust is required to apply fixes.
-
-Example: if a Python file contains `print("Welcome")` followed by an accidentally indented `print("Hello")`, capture a clean baseline before introducing that indentation. When the checker reports unexpected indent, preview the proposed removal. If the surrounding structure is ambiguous, use the language tool's own fix or correct manually.
-
-![Illustrated workflow for inline highlighting, plain-language explanation, preview and undo](media/previews/smart-fix.png)
-
-*Illustrated feature workflow based on the supported Python example; actual dialogs and editor appearance depend on your VS Code theme.*
-
-### 📊 6. Code health dashboard
-**Use it:** Run ProblemDelta: Open Dashboard even if there are no errors. Use the cards to separate new errors/warnings from all current errors/warnings; the chart plots sampled totals, not necessarily new counts. The no-longer-reported card compares with the active baseline; a newly introduced error fixed after baseline may instead be visible in the timeline. File health lists the files with new visible issues.
-
-Run **Open Dashboard**. The dashboard contains cards for new errors, new warnings, new indentation issues, no-longer-reported diagnostics and total current errors/warnings. It also contains a live history chart, diagnostic timeline, affected-file table, checkpoint count, dependency diagnostic count and experimental runtime/test results. The chart plots up to 30 recent samples; the timeline shows the latest 12 events, with up to 200 stored locally. Its colours follow your VS Code theme. Counts refer to editor reports, not a code quality score or full test result. Dashboard buttons operate real extension commands: capture, navigate, explain, fix, copy prompt, focus, switch mode, checkpoint, restore and export.
-
-### 🕒 7. History, timeline and checkpoints
-**Use it:** Open the dashboard, capture a baseline, introduce an issue and correct it. Compare the +/− entries in the timeline. To prepare for a refactor, run Save Checkpoint, name it (for example, “Before refactor”), make edits, and later restore that diagnostic snapshot if needed.
-
-Each observed diagnostic change records additions, disappearances, total errors/warnings, time and affected paths. The local timeline persists across sessions; it is sampled after a configurable refresh delay and does not record every keystroke. **Save Checkpoint** stores the current diagnostic snapshot with a name; **Restore Checkpoint** selects a previous snapshot as the comparison baseline, not a source-code rollback. Up to 10 checkpoints are retained. **Clear History and Checkpoints** deletes these records and ignored identities. **Clear Baseline** deletes the active baseline separately.
-
-### 🔔 8. Automatic checkpoints and severe-error notifications
-In Settings, search for ProblemDelta. Enable **Auto Baseline** to save the last observed diagnostics on the first workspace edit when there is no active baseline. Wait for your language tools first; this best-effort snapshot may not be complete. Automatic capture never silently replaces an existing baseline. Enable **Notifications** for a notification when newly reported errors appear relative to the baseline. Enable **Auto Session Checkpoint** to save a named snapshot of last-observed diagnostics on the first edit of each extension session if a baseline already exists. All three are off by default.
-
-### 🤖 9. AI Fix Prompt — no paid AI API
-Right-click an issue → **Copy AI Fix Prompt**. Choose diagnostic only or include up to three surrounding lines on either side. The generated prompt contains the language, file, line, original message, severity, provider and instructions to make the smallest safe change. Paste it manually into your preferred AI assistant after reviewing it for private data. ProblemDelta does not contact that assistant, and never includes code by default.
-
-![AI Fix Prompt example with privacy options and usage steps](media/previews/ai-fix-prompt.png)
-
-*Example generated from the local prompt engine; the actual prompt is copied to your clipboard.*
-
-### 🔀 10. Git integration
-Before switching branches, pulling or applying a change, run **Checkpoint Before Git Change**. Once the editor's language tools have refreshed, run **Restore Checkpoint** and select that snapshot to compare. Optionally enable **Git Checkpoints** to save last-observed diagnostics on HEAD changes reported by VS Code's built-in Git extension. This is best-effort: the Git event can arrive after diagnostics refresh, so manual pre-change checkpoints are the reliable way to compare. Git integration requires a trusted workspace and built-in Git support. No Git commands, commits or pushes are executed.
-
-### 📄 11. Reports (Markdown and JSON)
-Run **Export Report**, select Markdown or JSON, and choose where to save. JSON includes diagnostic groups and sampled history, omitting absolute diagnostic URIs; Markdown includes a readable summary (up to 1,000 new entries). **Copy Regression Report** copies Markdown instead. Relative paths and diagnostic messages can contain private information; review before sharing.
-
-### 🖥️ 12. Terminal and stack trace analysis — experimental
-Copy the output from a failed command, or open a text log in the editor. Run **Analyze Terminal or Test Output**, select clipboard or active editor, then open the dashboard. The local parser matches common runtime exceptions (Python/JavaScript-style errors), Rust/TypeScript build error patterns and dependency failures. It includes a nearby recognised Python or JavaScript stack frame when available. It does not reconstruct full stack traces or execute commands. Optional **Terminal Monitoring** reads the last 100,000 characters of newly executed integrated-terminal commands on VS Code versions with shell execution events and supported shell integration. It is off by default, needs workspace trust, and does not work with all shells or external terminals. Only matching lines are retained in session memory; clear them with **Clear Terminal Output**.
-
-### 🧪 13. Test failure tracking — experimental
-Paste output from pytest, Jest or TAP-compatible runners (or enable supported terminal monitoring). Pattern matching identifies common `FAILED`, `FAIL` and `not ok` lines. After analyzing a known output, choose **Set Terminal Output Baseline**, run tests again, and analyze the new output. The dashboard lists newly matched messages. This is a text comparison, not integration with the VS Code Testing API, and it cannot reliably infer test passes or identify every failure format. Output baselines are session-only.
-
-### 📦 14. Dependency analysis — experimental
-New diagnostic messages about unresolved imports and missing modules receive a dependency explanation and appear in the dashboard count. Terminal output matching also recognises common module-not-found and npm dependency-resolution errors. Check your interpreter, virtual environment or package manager. No packages are installed automatically, and dependency graphs, versions and vulnerability scans are not performed.
+Open ProblemDelta Dashboard → Settings, or use VS Code Settings and search `problemdelta`. The dashboard uses user-level settings; workspace overrides take precedence. The [feature reference](https://github.com/itzQuicksilver/ProblemDelta/blob/main/FEATURES.md) contains the individual switches and command list. Existing shortcuts Alt+Shift+F8 and Alt+Shift+F7 navigate new diagnostics.
 
 
-## ⌨️ Complete command and feature reference
+![Dashboard feature switches for automatic baseline, terminal monitoring, prediction, Smart Fix and more](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-settings.png)
 
-Press `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS), type `ProblemDelta:` and select a command. There are 25 public commands and one internal navigation command. Most can also be reached from the sidebar or dashboard. VS Code's native **Features** tab is generated from manifest contributions (commands, keybindings, settings, views); it is not a custom Markdown page. This guide is the full human-readable feature reference in the **Details** tab.
+*Excerpt from the v0.4.2 Settings webview rendered with the actual default feature values; scroll to see the remaining switches and reset controls.*
 
-| Command (ProblemDelta: …) | How to use it / what happens |
+| Default experience | Configuration |
 | --- | --- |
-| Capture Baseline | Save the current errors and warnings as the active baseline. Confirm an empty baseline or replacement when prompted. |
-| Show Changes | Refresh and focus the Diagnostic Changes sidebar. |
-| Copy Regression Report | Copy a readable Markdown comparison to the clipboard. |
-| Refresh Comparison | Re-read the current VS Code diagnostics and refresh the comparison. |
-| Clear Baseline | Remove the active baseline after confirmation; retained checkpoints and history remain. |
-| Open Problem | Internal tree command; clicking a current diagnostic opens its file and line. Hidden from the palette. |
-| Next New Problem | Jump forward through new visible diagnostics. Alt+Shift+F8. |
-| Previous New Problem | Jump backward through new visible diagnostics. Alt+Shift+F7. |
-| Open Dashboard | Open the dashboard editor tab, before or after baseline capture. |
-| Explain New Problem | Choose a new issue for an offline explanation and correction suggestion. |
-| Copy AI Fix Prompt | Choose an issue and copy an AI debugging prompt; code context is optional. |
-| Preview Smart Fix | Select a new issue, review an eligible single-line correction, and confirm before applying. |
-| Undo Last Smart Fix | Undo the last Smart Fix if the document has not subsequently changed. |
-| Verify Last Fix | Recheck whether the diagnostic from the last Smart Fix is still reported. |
-| Switch Explanation Mode | Choose Beginner or Developer explanations. |
-| Toggle Focus Mode | Toggle between new-only and full comparison groups. |
-| Save Checkpoint | Name and save the current diagnostics separately from the active baseline. |
-| Restore Checkpoint | Choose a saved checkpoint as the active comparison baseline; does not roll back files. |
-| Export Report | Choose Markdown or JSON and save the diagnostic report to a file. |
-| Ignore New Diagnostic | Hide the selected matching new diagnostic identity until reset or baseline replacement. |
-| Reset Ignored Diagnostics | Clear ignored diagnostic identities. |
-| Checkpoint Before Git Change | Save the current diagnostics before a Git operation; does not run Git. |
-| Analyze Terminal or Test Output | Analyze copied terminal/test output or active editor text using experimental pattern matching. |
-| Set Terminal Output Baseline | Save last analyzed output for comparison during this extension session. |
-| Clear Terminal Output | Clear runtime matches and output baseline in session memory. |
-| Clear History and Checkpoints | Delete local timeline, saved checkpoints and ignored identities after confirmation; active baseline stays. |
-
-### ⚙️ Settings — customise the experience
-
-Open **File → Preferences → Settings** (or search Preferences: Open Settings (UI) in the Command Palette), then search `ProblemDelta`. Each setting is also contributed to VS Code's Features tab. All settings below retain their previous defaults.
-
-| Setting | Default | What it controls |
-| --- | --- | --- |
-| `problemdelta.includeWarnings` | `true` | ⚠️ Include warnings in the comparison, new-issue highlights and counts. Error diagnostics are always compared. Baselines capture both errors and warnings regardless of this filter. |
-| `problemdelta.showExisting` | `false` | 👀 Show existing and no-longer-reported diagnostic groups in the sidebar even when Focus Mode is on. Does not change the baseline. |
-| `problemdelta.refreshDelay` | `400` | ⏱️ Wait this many milliseconds after diagnostic updates before refreshing the sidebar, highlights and dashboard. Increase it if a busy language server causes frequent updates (100–3000 ms). |
-| `problemdelta.highlight` | `true` | 🎨 Highlight newly reported error and warning lines in the editor and add marks to the overview ruler near the minimap. Turn off if you prefer another highlighting extension. |
-| `problemdelta.inlineMessage` | `true` | 💬 Add a short diagnostic message after newly affected code lines when highlighting is enabled. Turn off for a less crowded editor. |
-| `problemdelta.fileIndicators` | `true` | 📁 Show counts of newly reported diagnostics on affected Explorer files, when Explorer decorations are enabled. The baseline remains unchanged. |
-| `problemdelta.notifications` | `false` | 🔔 Show a notification when newly reported error-severity diagnostics appear relative to the baseline. Off by default to avoid interruptions. |
-| `problemdelta.autoBaseline` | `false` | 🎯 If no baseline exists, capture the last observed diagnostics on the first workspace edit. Wait for language tools first; this is best-effort. Never replaces an existing baseline. |
-| `problemdelta.gitCheckpoints` | `false` | 🔀 Save a best-effort checkpoint of last-observed diagnostics when Git HEAD changes. Requires workspace trust and built-in Git support. Use Checkpoint Before Git Change for a reliable manual snapshot. |
-| `problemdelta.terminalMonitoring` | `false` | 🖥️ Experimental. Opt in to local pattern matching on newly executed integrated-terminal commands. Requires workspace trust, shell integration and a supporting VS Code version. Retains matched lines only in session memory. |
-| `problemdelta.autoSessionCheckpoint` | `false` | 🔖 Save a named best-effort checkpoint of last-observed diagnostics on the first edit of each extension session when an active baseline exists. Does not replace the active baseline. |
+| ✅ Automatic baseline, runtime monitoring, prediction, Smart Fix, Lightbulb | Enabled by default; independently configurable |
+| ✅ Project graphs, history, recovery, detailed AI prompts and search | Enabled by default; independently configurable |
+| 🔇 Quiet editing | Enabled by default |
+| 🎨 Inline highlights, inline messages, automatic failure notifications | Disabled by default; opt in |
+| 🛡️ Recognized sensitive-file exclusions and credential screening for recovery | Mandatory; cannot be disabled |
 
 ## 🧯 Troubleshooting and first-use checklist
 
-| Problem | What to check |
-| --- | --- |
-| Capture Baseline says open a project folder | Choose File → Open Folder and open the folder containing your code. A single opened file is not enough. |
-| Zero errors, but no baseline | Click Capture Baseline and confirm **Capture empty baseline** after the language tools are ready. |
-| VS Code shows errors but ProblemDelta shows zero new | The errors may have been in the baseline, ignored, filtered as warnings or outside the workspace. Turn off Focus Mode, reset ignored diagnostics or check the Problems panel. |
-| An obvious error is not reported anywhere | Confirm the language extension is enabled and ready. ProblemDelta cannot invent diagnostics. Runtime errors may appear only in the terminal. |
-| No dashboard or only old commands | Open Extensions, select the installed ProblemDelta by Quicksilver and check its version (this guide is for 0.3.2). Install the correct VSIX using Install from VSIX, ensure it is enabled in the current workspace/profile/remote extension host, then run Developer: Reload Window. Open the Command Palette and search ProblemDelta: Open Dashboard. If still missing, inspect Output → Log (Extension Host) or run Developer: Show Running Extensions and report the error on GitHub with VS Code version and installed extension version. |
-| Smart Fix gives no suggestion | Not all diagnostics have safe eligible corrections. Read the explanation, correct it manually or try the language provider's own Quick Fix. |
-| Dashboard says no longer reported, but my program still fails | A diagnostic can disappear when a provider stops checking. Run your program or tests to establish correctness. |
-| Images not shown in Marketplace | The Marketplace needs HTTPS image links; GitHub must contain the preview images under media/previews on the main branch. |
-
-## 🔒 Privacy and limitations
-
-No telemetry, paid API, network calls, account or runtime dependencies are added by ProblemDelta. Your language extensions may have separate policies. Diagnostic data, paths, checkpoints and history are saved in VS Code workspace storage (not synced by this extension). Terminal matches are session-memory only. Reports and prompts are explicitly copied/saved by you. Do not share sensitive diagnostics without reviewing them. Workspace-wide coverage depends on installed diagnostic providers. A missing diagnostic may reflect a stopped language server rather than a fix. Large baseline snapshots are capped at 30,000 issues; visible highlighting is capped at 1,000 per severity/editor, history at 200 events, checkpoints at 10. This is a debugging companion, not a replacement for a debugger, compiler, test runner or AI assistant.
-
-## 📥 Installation and development
-
-Install the VSIX via **Extensions → … → Install from VSIX**. For source development, use Node.js 18+ and VS Code 1.85+ (newer versions required for optional terminal integration). Run `npm test`. Open the source folder and press F5 to launch the Extension Development Host. Run `npm run package` with internet access to build using Microsoft's packaging tool. See CONTRIBUTING and PUBLISHING in the source repository for testing and release instructions.
+- **Zero reports but code fails:** save, run Preflight Scan, check native Problems and language-service readiness; inspect Runtime or paste output. Zero does not establish correctness.
+- **No automatic runtime capture:** use a supported integrated terminal with shell integration enabled, workspace trust, a recent VS Code version and a command started after activation. Try a newly opened terminal. Use the paste fallback.
+- **No native lightbulb:** select the affected saved line and press Ctrl+.; check feature settings and VS Code's lightbulb setting.
+- **A predicted risk is wrong:** ignore that occurrence or category. Predictions are not confirmed failures.
+- **No suitable fix:** use the explanation, evidence-specific AI prompt, browser search or language provider tools. Do not apply a speculative change blindly.
+- **No original version to restore:** only revisions already captured are recoverable; use Git/VS Code Local History or a backup.
 
 ## ❓ Frequently asked questions
 
-**Does ProblemDelta find errors on its own?** No. It compares diagnostics reported by your installed language tools. Install the relevant language support and wait for analysis to finish before capturing a baseline.
+**Does ProblemDelta use AI in the extension?** No. It uses offline diagnostic rules and available editor tooling. AI prompts are composed locally and you choose whether to share them.
 
-**Can I use it without an AI account?** Yes. Explanations, comparison, history and prompt generation are local. You only need an external AI assistant if you choose to paste a generated prompt there.
+**Will it stop my code from running?** No. Predictions, runtime records and Smart Fix suggestions are advisory. Save or use Preflight scan before running.
 
-**Why do I see zero new errors when Problems still shows errors?** The currently reported problems may have existed when you captured the baseline. Switch off Focus Mode to view comparison groups.
+**Can I solve errors that existed before my baseline?** Yes. Open an existing problem or the Smart Fix tab.
 
-**Can it restore my old source code?** No. A checkpoint stores diagnostic reports, not source files. Use Git or editor history for code recovery.
+**Can I recover an entire deleted project?** No. Recovery only covers eligible captured file revisions. Use Git and regular backups for complete project recovery.
 
-**Is every error automatically fixable?** No. Smart Fix offers only supported small edits and always requests confirmation. Terminal, test and dependency analysis are experimental.
+**Can I trust the zero-error count?** It means no matching reports were observed, not that all code or runtime paths have been verified.
 
-MIT license. Built by Quicksilver.
+## 📥 Installation, development and licence
+
+Run `npm test` with Node.js 18+ (Node 22 used for this build). No runtime npm install is required. TypeScript 5.8.3 is bundled under its original licence and notices. See [CONTRIBUTING.md](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CONTRIBUTING.md), [PUBLISHING.md](https://github.com/itzQuicksilver/ProblemDelta/blob/main/PUBLISHING.md), [LICENSE](https://github.com/itzQuicksilver/ProblemDelta/blob/main/LICENSE) and [verification notes](https://github.com/itzQuicksilver/ProblemDelta/blob/main/RELEASE-REPORT.md).
+
+## 💙 The original ProblemDelta — where it began
+
+The original logo, Activity Bar icon, and all three v0.3.2 preview illustrations remain byte-for-byte unchanged. ProblemDelta still follows the same goal: understand the problems that matter, then fix them on your own terms.
+
+![Original ProblemDelta v0.3.2 dashboard showing counts, history, timeline and file health](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/dashboard.png)
+
+*Original dashboard illustration rendered from the earlier layout with sample data. The current dashboard preview is at the top of this README.*
+
+[📜 Explore the complete version history](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CHANGELOG.md) · [🐛 Share feedback or report a bug](https://github.com/itzQuicksilver/ProblemDelta/issues)
