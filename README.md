@@ -13,6 +13,24 @@ Built for students learning their first programming language, independent develo
 
 ![Original ProblemDelta logo](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/icon.png)
 
+## 🚀 Coming next: v0.6.0 — The Intelligence Update
+
+> **Upcoming roadmap — planned, not released.** v0.5.0 remains the stable version. All figures below are targets, and the graphics are proposed UI concepts rather than live v0.6.0 screenshots.
+
+![Upcoming Intelligence Update: 15,000 target error patterns, 17 languages, contextual corrections and optional online research](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/roadmap/v060-banner.png)
+
+ProblemDelta is planning a solution-first intelligence update: deeper offline prediction and correction, Smart Fix 2.0, improved supported live runtime capture, language-specific lazy loading and optional public-source research without a mandatory AI API or dedicated backend. Online research will remain disabled by default.
+
+![Animated concept showing an error investigated, alternative corrections proposed, checks illustrated, and a developer-approved edit](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/roadmap/v060-smart-fix-workflow.gif)
+
+*Concept animation only — the illustrated v0.6.0 workflow is not implemented yet.*
+
+![The seven planned phases, with zero completed at announcement](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/roadmap/v060-roadmap.png)
+
+**[Read the full illustrated v0.6.0 development roadmap →](https://github.com/itzQuicksilver/ProblemDelta/blob/main/ROADMAP-v0.6.0.md)** — detailed intelligence architecture, nine concept visuals, privacy safeguards, language coverage, quality targets and a seven-phase progress checklist. No fixed release date.
+
+---
+
 ## ✨ What can ProblemDelta do for you?
 
 | When you… | ProblemDelta helps you… |
