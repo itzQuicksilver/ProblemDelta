@@ -2,6 +2,11 @@
 
 All version entries below describe the source/package history; Marketplace publication dates are not asserted.
 
+## v0.5.0 — The Refinement Update
+
+- 🛠️ Bug fixes: improved saved-file prediction across supported languages, compiler/runtime capture, contextual explanations, Smart Fix and verification; strengthened cross-language regression coverage.
+- 🎨 Improved UI: compact responsive sidebar, clearer dashboard, restored problem history and file-health overview, and organized settings. Original branding and privacy protections retained.
+
 ## v0.4.2 — First-time user experience & visual documentation
 
 - Reworked GitHub README and Marketplace Details around practical use cases, installation, first baseline, navigation, explanations, Smart Fix, runtime, recovery and feature settings.

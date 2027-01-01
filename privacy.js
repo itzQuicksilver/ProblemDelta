@@ -5,8 +5,8 @@ function sensitivePath(value) {
   try { path=decodeURIComponent(path); } catch { /* malformed escape: use raw path */ }
   const parts=path.replace(/\\/g,'/').toLowerCase().split('/').filter(Boolean);
   const name=parts.at(-1)||'';
-  return parts.some(p=>['.git','.ssh','.aws','.gnupg','.azure','.kube','.secrets','secrets','credentials'].includes(p)) ||
-    /^(?:\.env(?:[._-].*|$)|.*\.env(?:[._-].*|$)|\.gitignore|\.gitconfig|\.git-credentials|\.netrc|_netrc|\.npmrc|\.pypirc|\.dockercfg|\.htpasswd|\.pgpass|\.my\.cnf|\.vault-token|\.terraformrc|terraform\.rc|\.ds_store|id_(?:rsa|dsa|ecdsa|ed25519)(?:\..*)?|(?:.*[._-])?(?:credentials?|secrets?|passwords?|tokens?|api[-_]?keys?|private[-_]?keys?|service[-_]?accounts?)(?:[._-].*|$)|(?:.*[._-])?(?:keychain|keystore|truststore)(?:[._-].*|$))$/i.test(name) ||
+  return parts.some(p=>['.git','.ssh','.aws','.gnupg','.azure','.kube','.secrets','secrets','credentials','.direnv'].includes(p)) ||
+    /^(?:\.env(?:[._-].*|rc$|$)|.*\.env(?:[._-].*|rc$|$)|\.gitignore|\.gitconfig|\.git-credentials|\.netrc|_netrc|\.npmrc|\.pypirc|\.dockercfg|\.htpasswd|\.pgpass|\.my\.cnf|\.vault-token|\.terraformrc|terraform\.rc|\.ds_store|id_(?:rsa|dsa|ecdsa|ed25519)(?:\..*)?|(?:.*[._-])?(?:credentials?|secrets?|passwords?|tokens?|api[-_]?keys?|private[-_]?keys?|service[-_]?accounts?)(?:[._-].*|$)|(?:.*[._-])?(?:keychain|keystore|truststore)(?:[._-].*|$))$/i.test(name) ||
     /\.(?:pem|key|pfx|p12|pkcs12|jks|keystore|kdbx|ppk|tfstate|tfvars)(?:\..*)?$/i.test(name) ||
     /^(?:application_default_credentials\.json|google-services\.json|googleservice-info\.plist|local\.properties|docker-config\.json|config\.json\.auth)$/i.test(name) ||
     (name==='config.json'&&parts.includes('.docker'));

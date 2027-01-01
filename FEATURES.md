@@ -1,6 +1,6 @@
-# ✨ ProblemDelta v0.4.2 — Complete Feature Reference
+# ✨ ProblemDelta v0.5.0 — Complete Feature Reference
 
-Version 0.4.2 improves first-use documentation and visual walkthroughs while retaining the original branding and v0.4.0 debugging functionality.
+Version 0.5.0 refines the existing debugging engine, runtime capture, Smart Fix and responsive UI while retaining original branding and all historical release entries.
 
 The offline knowledge base contains 112 categories. See [RULE-CATALOG.md](RULE-CATALOG.md) for the full category list and verification guidance. Unknown provider diagnostics are still tracked and get general troubleshooting guidance.
 
@@ -14,9 +14,9 @@ For illustrated, step-by-step instructions, see the [README](README.md). It cont
 |---|---|
 | Native diagnostics | Any installed VS Code language provider, errors/warnings. No dependency on a fixed list of diagnostic codes. |
 | Local recognition | 112 ordered categories for language, build, dependency, runtime, test, I/O, database and common environment failures. |
-| Local prediction | Saved/open eligible files; bundled JS/TS syntax parser, strict JSON parser/duplicate keys, Python simple name/header checks, literal zero denominator, simple JS null, CSS length, HTML void-element, YAML tab/duplicate top-level key, and SQL SELECT checks. |
-| Terminal | Supported shell execution streams, bounded output matching, source frames and exit codes, manual fallback. |
-| Smart Fix | Specific local edits and reviewed provider single-file quick fixes; no automatic code changes. |
+| Local prediction | Saved/open eligible files; bundled JS/TS syntax parser, strict JSON parser/duplicate keys, Python AST/symbol-table checks for unresolved names, standard-library members, syntax, common literal and argument failures (trusted workspace and local Python required), single-file JS/TS semantics using bundled standard declarations, portable contextual checks for all remaining target languages; isolated native compiler/lint checks when the JDK, Clang/GCC, gofmt, PHP or Ruby is installed; selected HTML/CSS/YAML/JSONC/SQL structural checks. |
+| Terminal | Incremental supported shell execution streams, debug-adapter output, explicitly monitored local Python/JavaScript runs, bounded output matching, source frames and exit codes; manual fallback. |
+| Smart Fix | Native interpreter/compiler spelling suggestions, contextual source edits and reviewed provider single-file quick fixes; no automatic code changes. |
 
 ## ⚙️ Settings — customise the experience
 
@@ -82,6 +82,7 @@ For illustrated, step-by-step instructions, see the [README](README.md). It cont
 | Unignore Problem | `problemdelta.unignoreOne` |
 | Reset Ignored Diagnostics | `problemdelta.unignore` |
 | Checkpoint Before Git Change | `problemdelta.git` |
+| Run with ProblemDelta Monitoring | `problemdelta.monitoredRun` |
 | Analyze Terminal or Test Output | `problemdelta.terminal` |
 | Set Terminal Output Baseline | `problemdelta.terminalBaseline` |
 | Clear Terminal Output | `problemdelta.terminalClear` |
@@ -98,3 +99,7 @@ See README.md for workflows, privacy, retention and limitations.
 ## 🔒 Safety & Privacy
 
 Recognized sensitive paths are excluded before source reads, including `.env` variants, `.gitignore`, credential files, private keys and common secret directories. Recognizable credential-bearing source revisions are excluded from recovery even if an old privacy setting is disabled. Recovery storage is local and unencrypted; no secret detector is exhaustive. `.gitignore` rules are not evaluated. See README.md for user-facing details and limitations.
+
+## 🧪 Analyzer boundaries
+
+Python checks parse source via a trusted local interpreter (Python 3.10+ recommended), with no project imports or source execution. JS/TS checks are single-file and do not resolve external imports or full project types. Java and eligible C/C++ files can use isolated compiler diagnostics, Go/PHP/Ruby can use their native syntax tools, and the remaining languages have expanded bounded contextual checks with normal language-provider diagnostics for deeper analysis; the 112-category knowledge base is guidance coverage, not 112 independent analyzers. Automatic shell capture depends on the stable VS Code shell-integration API. Managed local Python/JS runs provide direct output without clipboard when explicitly selected and confirmed. Standard terminal/TTY-specific behavior and Windows desktop integration still require real-host testing.

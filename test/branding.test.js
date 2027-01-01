@@ -10,4 +10,4 @@ const expected={
 };
 for(const [file,digest] of Object.entries(expected))test('original 0.3.2 asset unchanged: '+file,()=>assert.equal(hash(fs.readFileSync(path.join(root,file))),digest));
 test('original changelog entries retained verbatim',()=>{const log=fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8');assert.match(log,/## v0\.4\.2/);assert.match(log,/## v0\.4\.0/);assert.equal(hash(log.slice(log.indexOf('## v0.3.2'))),'02c465a039eca841062c16654133f02c3cf8d944bf6b3db0d47c07cd30b7d208');});
-test('dashboard and documentation identify the patch version',()=>{assert.match(require('../dashboard').html('nonce','dashboard'),/v0\.4\.2/);assert.match(fs.readFileSync(path.join(root,'README.md'),'utf8'),/v0\.4\.2/);});
+test('dashboard and documentation identify the patch version',()=>{assert.match(require('../dashboard').html('nonce','dashboard'),/v0\.5\.0/);assert.match(fs.readFileSync(path.join(root,'README.md'),'utf8'),/v0\.5\.0/);});
