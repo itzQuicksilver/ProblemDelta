@@ -31,6 +31,7 @@ By Quicksilver · Free · Privacy-first · Local processing · **v0.5.0**
 
 <p align="center">
   <a href="https://github.com/itzQuicksilver/ProblemDelta/issues/3"><img src="https://img.shields.io/badge/Upcoming-v0.6.0_Intelligence_Update-0E7490?style=for-the-badge" alt="Upcoming v0.6.0"></a>
+  <img src="https://komarev.com/ghpvc/?username=itzQuicksilver-ProblemDelta&label=Project+Views&color=007ACC&style=for-the-badge" alt="Project Views">
 </p>
 
 
