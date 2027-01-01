@@ -5,13 +5,46 @@ By Quicksilver · Free · Privacy-first · Local processing · **v0.5.0**
 
 **🔮 Predict before you run. 🖥️ Understand runtime failures. 🛡️ Recover with confidence.**
 
-[📥 Install from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta) · [🐙 GitHub source](https://github.com/itzQuicksilver/ProblemDelta/) · [📦 Releases](https://github.com/itzQuicksilver/ProblemDelta/releases) · [🐛 Report a bug](https://github.com/itzQuicksilver/ProblemDelta/issues) · [✨ Features](https://github.com/itzQuicksilver/ProblemDelta/blob/main/FEATURES.md) · [📜 Changelog](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CHANGELOG.md)
+<!-- [🌐 Official Website](https://itzquicksilver.github.io/ProblemDelta/) · [📥 Install from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta) · [🐙 GitHub source](https://github.com/itzQuicksilver/ProblemDelta/) · [📦 Releases](https://github.com/itzQuicksilver/ProblemDelta/releases) · [🐛 Report a bug](https://github.com/itzQuicksilver/ProblemDelta/issues) · [✨ Features](https://github.com/itzQuicksilver/ProblemDelta/blob/main/FEATURES.md) · [📜 Changelog](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CHANGELOG.md) -->
+
+
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-0.5.0-007ACC?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/Languages-17-0891B2?style=for-the-badge" alt="Languages">
+  <img src="https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/Telemetry-Zero-0D9488?style=for-the-badge" alt="Zero telemetry">
+</p>
+
+<p align="center">
+  <a href="https://itzquicksilver.github.io/ProblemDelta/"><img src="https://img.shields.io/badge/Official_Website-0891B2?style=for-the-badge" alt="Official Website"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta"><img src="https://img.shields.io/badge/Marketplace-007ACC?style=for-the-badge" alt="Marketplace"></a>
+  <a href="https://github.com/itzQuicksilver/ProblemDelta"><img src="https://img.shields.io/badge/GitHub-30363D?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/itzQuicksilver/ProblemDelta/releases"><img src="https://img.shields.io/badge/Releases-2563EB?style=for-the-badge" alt="Releases"></a>
+  <a href="https://itzquicksilver.github.io/ProblemDelta/features.html"><img src="https://img.shields.io/badge/Features-7C3AED?style=for-the-badge" alt="Features"></a>
+  <a href="https://itzquicksilver.github.io/ProblemDelta/changelog.html"><img src="https://img.shields.io/badge/Changelog-475569?style=for-the-badge" alt="Changelog"></a>
+  <a href="https://github.com/itzQuicksilver/ProblemDelta/issues/new"><img src="https://img.shields.io/badge/Report_a_Bug-DC2626?style=for-the-badge" alt="Report a bug"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/itzQuicksilver/ProblemDelta/issues/3"><img src="https://img.shields.io/badge/Upcoming-v0.6.0_Intelligence_Update-0E7490?style=for-the-badge" alt="Upcoming v0.6.0"></a>
+</p>
+
+
+
 
 Ever changed a few lines of code and suddenly found dozens of errors? Or had a program crash in the terminal even though your editor looked fine? **ProblemDelta helps you figure out what changed, what went wrong and what you can do next — without leaving VS Code.**
 
 Built for students learning their first programming language, independent developers building their own projects, and experienced developers maintaining existing codebases. ProblemDelta combines the diagnostics your editor already reports with local checks, supported runtime output, explanations and reviewable fixes. It works locally without an AI account, API key or subscription.
 
-![Original ProblemDelta logo](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/icon.png)
+<p align="center">
+  <a href="https://itzquicksilver.github.io/ProblemDelta/">
+    <img src="https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/icon.png" alt="ProblemDelta Logo" width="256">
+  </a>
+</p>
 
 ## 🚀 Coming next: v0.6.0 — The Intelligence Update
 
