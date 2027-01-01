@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore the current ProblemDelta v0.5.0 debugging workflows."><meta name="theme-color" content="#050b14"><title>Features | ProblemDelta</title><link rel="icon" type="image/png" href="assets/logo.png"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="ambient" aria-hidden="true"><canvas id="network"></canvas></div><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="features.html" aria-current="page">Features</a><a href="guide.html">Docs</a><a href="commands.html">Commands</a><a href="languages.html">Languages</a><a href="changelog.html">Changelog</a><a href="roadmap.html">Roadmap</a><a href="help.html">Help</a></div><a class="btn small install-top" href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Install free ↗</a><button class="menu" aria-controls="navlinks" aria-expanded="false">Menu ☰</button></nav></header><main id="main" class="wrap"><header class="page-hero"><div class="eyebrow">Stable / v0.5.0</div><h1>Powerful tools. <span class="gradient">Clearer debugging.</span></h1><p>A practical guide to the current release — from baseline tracking and local fixes to runtime investigation and recovery.</p></header><div class="doc-layout"><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#topic-1">✨ Features and how to use them</a></aside><article class="prose"><h2 id="topic-1">✨ Features and how to use them</h2>
+<h3 id="topic-2">📊 1. Code health dashboard &amp; multiple projects</h3>
+<p><strong>When it helps:</strong> You maintain a website and a separate backend. Switch to the project you are working on instead of treating every issue as part of the same codebase. Use All projects for a summary.</p>
+<p><strong>How to use:</strong> Click Dashboard in the sidebar. Choose a project, then select a tab below.</p>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td>Review live and last-known project totals, distribution and timeline, readiness, baseline status and manual preflight.</td>
+</tr>
+<tr>
+<td>Problems</td>
+<td>Explore new, existing, predicted, ignored and disappearing observations; search, filter and group possible common causes.</td>
+</tr>
+<tr>
+<td>Smart Fix</td>
+<td>Review cause-specific hints, local edit candidates, provider quick fixes, AI prompts and online search.</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Read recorded failures, exit status and source locations when available; paste logs, set an output baseline or clear records.</td>
+</tr>
+<tr>
+<td>History</td>
+<td>See saved source-change summaries, current diagnostic counts, and diagnostic timeline. Origin of external edits is not known.</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Review before/after diffs for bounded local file revisions, undo a Smart Fix, or manage diagnostic checkpoints.</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Enable or disable features, reset tracking, export reports and clear stored history.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Select <strong>All projects</strong> or a specific project from the selector. Archived projects display only their last-known statistics. Open the actual project to inspect or change its current source.</p>
+<h3 id="topic-3">🧭 2. Navigate, focus, ignore &amp; classify</h3>
+<p><strong>When it helps:</strong> A project has several existing warnings, but you want to concentrate on a newly reported error or a recurring failure.</p>
+<p>Open <strong>Problems</strong>, search for a file or error message, and filter by severity or evidence source. Use <strong>Go to code</strong> to jump to a mapped source line. <strong>Focus new</strong> emphasizes new observations; use the Existing filter or Smart Fix tab to work on earlier problems. <strong>Ignore</strong> hides a selected occurrence in ProblemDelta; <strong>Ignore category</strong> hides matching diagnostic types. Unignore them later without changing your source or suppressing VS Code's own diagnostics.</p>
+<p>Estimated impact and evidence labels help distinguish confirmed runtime failures from potential risks. Related observations can be grouped by probable root cause, with duplicate evidence correlation and recurrence tracking. These estimates help prioritize investigation; they are not guarantees.</p>
+<h3 id="topic-4">🧠 3. Beginner &amp; Developer explanations</h3>
+<p><strong>When it helps:</strong> A compiler reports an undefined name or a missing dependency and you are unsure what to investigate first. The explanation distinguishes likely causes from confirmed evidence.</p>
+<p>Use <strong>Explain</strong> on a new, existing, predicted or runtime problem. Switch explanation mode for plain-language guidance or additional technical diagnostic information. The offline rule catalog supplies guidance for 112 categories. When a named error, interpreter suggestion or nearby source provides stronger evidence, the explanation names the actual symbol and gives a concrete next step. General guidance is a fallback, not a fabricated fix.</p>
+<h3 id="topic-5">💡 4. Smart Fix — preview, apply, undo and verify</h3>
+<p><strong>When it helps:</strong> A misspelled identifier or an extra comma causes a failure. Rather than guessing what to replace, inspect a suggested edit and verify it yourself.</p>
+<p>On a saved affected line, press <strong>Ctrl+.</strong> (macOS: Cmd+.) or use the native lightbulb if VS Code displays it. ProblemDelta contributes actions to preview a fix, explain the cause, copy a detailed AI prompt, search online or ignore the observation. It does not guarantee an icon at every cursor location; VS Code controls the menu.</p>
+<p>The local engine uses saved-source evidence and, when present, the compiler or interpreter’s own “Did you mean” suggestion. It can propose exact-token corrections for names, selected keywords and known members, as well as existing punctuation and configuration fixes. A correction is offered only if it still matches the source; uncertain suggestions remain reviewable. Existing language providers can supply further single-file text edits. Commands, resource operations and multi-file provider edits are not applied by ProblemDelta. Every correction is previewed in a diff and confirmed. If the source changes while reviewing, the correction is refused. Use Ctrl+Z, Undo Last Smart Fix or a recovery snapshot as appropriate. Recheck diagnostics and run focused tests; no test is run automatically.</p>
+<p><img alt="Current Smart Fix view showing a generic name mismatch, probable cause, investigation steps and available actions" loading="lazy" src="assets/previews/v050-smart-fix.png"/></p>
+<p><em>Current Smart Fix webview, rendered using a neutral sample issue produced by the local prediction engine.</em></p>
+<p><img alt="Original Smart Fix illustrated walkthrough" loading="lazy" src="assets/previews/smart-fix.png"/></p>
+<p><em>Original v0.3.2 Smart Fix illustration, retained unchanged to show the familiar explanation, preview and undo workflow. Earlier editor decorations and dialogs differ from the quiet defaults in v0.5.0.</em></p>
+<h4>💡 Native VS Code Lightbulb / Quick Fix</h4>
+<p>Place the cursor on a saved line with a ProblemDelta observation and press <strong>Ctrl+.</strong> (Windows/Linux) or <strong>Cmd+.</strong> (macOS). The native Quick Fix menu can offer a named correction when one is available, as well as ProblemDelta actions alongside actions from your usual language extension. Choose <strong>ProblemDelta: Preview Smart Fix</strong> to review a correction rather than applying one immediately. If no edit is suitable, choose Explain probable cause, Copy detailed AI prompt, Search for this error or Ignore this issue.</p>
+<p><img alt="Earlier illustrated native Quick Fix menu with the five ProblemDelta action labels" loading="lazy" src="assets/previews/v042-lightbulb.png"/></p>
+<p><em>Earlier v0.4.2 illustration of the native editor workflow, not a live desktop screenshot. v0.5.0 can additionally offer a named, evidence-based correction as described above. VS Code controls when the lightbulb is visible.</em></p>
+<h3 id="topic-6">🤖 5. AI Fix Prompt &amp; online search — no paid AI API</h3>
+<p><strong>When it helps:</strong> An unfamiliar framework exception has no reliable local edit. Instead of pasting an unexplained error into another service, start with a structured brief containing the available evidence and verification steps.</p>
+<p>Choose AI prompt on an issue. ProblemDelta composes a debugging brief from its actual error message, evidence type, provider/code, location, stack frame, exit status, locally inferred cause, candidate edits, related issues, investigation steps and specific verification advice. Optional nearby code is included only after you select that option. The prompt opens for review; explicitly copy it when ready. Paste it into your preferred AI assistant yourself. No model, subscription or network call is built in.</p>
+<p>For unknown errors, choose Search online. Review the proposed redacted query, then submit it to open your system's default browser. This sends the reviewed search terms to Google; it does not automatically upload a file or stack trace. Search is opt-in per action.</p>
+<p><img alt="Original AI Fix Prompt illustrated workflow" loading="lazy" src="assets/previews/ai-fix-prompt.png"/></p>
+<p><em>Original illustrated prompt workflow (v0.3.2). Current prompts add problem-specific evidence, locally inferred causes, alternative fixes and verification guidance.</em></p>
+<p><img alt="Earlier offline prompt excerpt with evidence, probable cause and verification" loading="lazy" src="assets/previews/v042-ai-prompt.png"/></p>
+<p><em>Earlier v0.4.2 prompt illustration, using demonstration data. The refined engine adds more specific local evidence and correction candidates when available.</em></p>
+<h3 id="topic-7">🖥️ 6. Runtime, terminal &amp; stack traces</h3>
+<p><strong>When it helps:</strong> Your editor shows no problems but the application fails when you run it. Runtime records provide a separate source of evidence.</p>
+<p><strong>Use it:</strong> In a trusted workspace, run a command in a shell-integrated VS Code terminal. ProblemDelta consumes the output stream as it arrives and reports complete recognizable failures, then adds the exit status when available. Open <strong>Runtime</strong> to inspect the failure and jump to a mapped line. Supported debug-adapter output is also considered.</p>
+<p><strong>If the normal Run button does not expose its output:</strong> check the readiness indicator. Open a saved local Python or JavaScript file, click <strong>Run monitored</strong> in ProblemDelta (or choose <strong>ProblemDelta: Run with ProblemDelta Monitoring</strong> / the editor title play action), and confirm. The managed terminal runs the saved file, captures stdout/stderr directly, and does not require copying the traceback or shell integration. Python uses a usable selected interpreter or local launcher; JavaScript uses Node.js on PATH. It runs with the project folder as the working directory. Basic line input and Ctrl+C are supported; interactive TTY-specific tools should use the normal terminal. This is an explicit run, not automatic execution or a replacement for every debugger/task.</p>
+<p>Use <strong>Clear runtime</strong> or an output baseline to start fresh. A successful repeat of a matching captured command removes its older runtime records; a successful run is not proof that every code path is fixed. Manual pasted-output analysis remains available as a last resort.</p>
+<p><img alt="Runtime tab showing a Python NameError, exit code, stack frame and fix actions" loading="lazy" src="assets/previews/v050-runtime.png"/></p>
+<p><em>v0.5.0 webview rendered from actual dashboard code with a sample traceback parsed by the local terminal engine.</em></p>
+<h3 id="topic-8">🧪 7. Test failures &amp; dependency problems</h3>
+<p><strong>When it helps:</strong> A test suite reports a failed assertion or a build fails because a module cannot be found. Inspect the Runtime tab or paste the relevant output to get investigation guidance.</p>
+<p>Supported terminal output can reveal failed tests, compiler/linker failures and missing or incompatible dependencies. ProblemDelta matches recognized patterns, provides cause-specific investigation guidance and records nonzero exit status where available. It does not run tests, install packages, execute repair commands or provide complete test-framework integration.</p>
+<h3 id="topic-9">🔮 8. Predictive checks &amp; quiet editing</h3>
+<p><strong>When it helps:</strong> You finish editing a configuration file or a source file and want a quick check before running it. Save and select Preflight scan. For Python, a usable local interpreter parses the saved source with its AST and symbol tables, without importing or running the project. It detects unresolved names, selected standard-library/member spelling errors, invalid syntax, simple use-before-assignment and selected literal/argument failures. The bundled member index is version-dependent; dynamic or third-party modules are not treated as known. A selected Python interpreter or Python on PATH is required for this stronger analysis; basic rules and language-provider diagnostics remain available otherwise. For JavaScript/TypeScript, the bundled TypeScript parser and bounded single-file semantic checker use packaged standard declarations. Across the other supported languages, the contextual checker recognizes selected misspelled keywords, known APIs and nearby names, structural mistakes, and recognizable literal failures. For trusted workspaces with local tools on PATH, it also uses isolated checks from the JDK, Clang/GCC, gofmt, PHP and Ruby. These checks do not execute project code or resolve project dependencies. Predictions are advisory, not whole-program verification.</p>
+<p>Core features default to enabled. Extra highlights, inline messages and popup notifications default to off. Quiet Editing holds previously observed ProblemDelta diagnostics for dirty files until save or explicit preflight; normal language-provider squiggles are independent of ProblemDelta. Optional failure notifications are only for completed failed terminal commands. Existing explicit VS Code settings override new defaults; check the Settings tab after upgrading.</p>
+<p>Terminal monitoring observes bounded output of newly started shell-integrated commands and supported debug-adapter output in trusted workspaces. It cannot retroactively read scrollback or intercept every third-party terminal/task runner. The explicitly selected monitored run can capture local Python/JavaScript without shell integration. Terminal matches stay in session memory; summaries contain counts. Static analysis never runs source; the monitored run executes only after user confirmation. No automatic source upload occurs. See Safety &amp; Privacy above for mandatory sensitive-file exclusions, local recovery storage and its limitations.</p>
+<h3 id="topic-10">🎨 9. Optional inline highlighting &amp; alerts</h3>
+<p><strong>When it helps:</strong> You prefer to locate saved-file issues directly in a large editor window. Enable the optional settings only if they suit your workflow.</p>
+<p>Enable Highlight and Inline Message in Settings if you prefer visible saved-line decorations. These are deliberately off by default. Normal VS Code language-provider decorations are unaffected. Optional failure notifications concern completed terminal executions, not ongoing typing.</p>
+<h3 id="topic-11">♻️ 10. History, recovery &amp; resets</h3>
+<p><strong>When it helps:</strong> You saved an edit that introduced new diagnostics, or pasted a suggested correction that did not work. Open History to review the changed lines/counts, or Recovery to preview an eligible earlier revision. Choose Preview / restore, inspect the diff and confirm only when you want the change.</p>
+<p><img alt="Current History tab showing saved changes and diagnostic timeline" loading="lazy" src="assets/previews/v050-history.png"/></p>
+<p><em>Current History webview with sample revision data.</em></p>
+<p>Snapshots retain up to 30 eligible observed file revisions per project, with a combined text limit of about 1.5 million characters and a 200,000-character per-file limit. They are not a complete backup. Restore opens a diff and requires confirmation; changes remain in the editor until saved. Undo Last Smart Fix refuses to overwrite later changes without a separate recovery review. Use Git and regular backups for reliable project-wide recovery.</p>
+<p>Reset Dashboard clears activity history and runtime records, preserving baseline, ignores and snapshots. Reset Baseline starts a new comparison. Reset Project resets current tracking and preserves source snapshots/checkpoints. Reset All clears archived summaries and resets open projects. Clear History / Recovery deletes the selected projects' saved history, diagnostic checkpoints and snapshots after confirmation. No reset deletes project source.</p>
+<p><img alt="Recovery tab showing a captured file revision and preview restore action" loading="lazy" src="assets/previews/v050-recovery.png"/></p>
+<p><em>v0.5.0 dashboard rendered with an example recovery record; source restoration still requires review and confirmation.</em></p>
+<h3 id="topic-12">🔀 11. Git checkpoints</h3>
+<p><strong>When it helps:</strong> Before merging a branch or refactoring, capture a diagnostic reference so you can compare reports afterward.</p>
+<p>Before a branch change or refactor, run <strong>Checkpoint Before Git Change</strong>. Automatic Git HEAD and first-edit session checkpoints are best-effort and configurable. A diagnostic checkpoint is a comparison reference, not a source backup. ProblemDelta never runs Git commands or pushes changes.</p>
+<h3 id="topic-13">📄 12. Reports &amp; export</h3>
+<p><strong>When it helps:</strong> You want to record a problem for a teammate or document which diagnostics appeared after a change.</p>
+<p>Use <strong>Export Report</strong> or <strong>Copy Regression Report</strong> to review local problem information in Markdown or JSON. Review the content before sharing externally. No automatic upload takes place.</p>
+</article></div></main><footer class="footer"><div class="wrap"><div class="foot-grid"><div><a href="index.html" class="brand"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><p style="margin-top:15px">Independent, local-first debugging for Visual Studio Code. Free and open source under MIT.</p></div><div><h3>Explore</h3><a href="guide.html">Getting started</a><a href="commands.html">Command reference</a><a href="privacy.html">Privacy & safety</a><a href="help.html">Troubleshooting</a></div><div><h3>Project</h3><a href="https://github.com/itzQuicksilver/ProblemDelta">GitHub repository ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Visual Studio Marketplace ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues/3">Public roadmap issue ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues">Report a bug ↗</a></div></div><div class="foot-end"><span>Developed by <a href="https://github.com/itzQuicksilver"><strong>Quicksilver</strong></a> · Hosted on GitHub Pages · <a href="https://github.com/itzQuicksilver/ProblemDelta/blob/main/LICENSE">MIT License</a></span><button class="motion-toggle" aria-pressed="false">Pause motion</button></div></div></footer></body></html>

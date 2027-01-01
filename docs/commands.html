@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Search all 35 registered commands (34 public plus one internal), with instructions and settings."><meta name="theme-color" content="#050b14"><title>Command reference | ProblemDelta</title><link rel="icon" type="image/png" href="assets/logo.png"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="ambient" aria-hidden="true"><canvas id="network"></canvas></div><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="guide.html">Docs</a><a href="commands.html" aria-current="page">Commands</a><a href="languages.html">Languages</a><a href="changelog.html">Changelog</a><a href="roadmap.html">Roadmap</a><a href="help.html">Help</a></div><a class="btn small install-top" href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Install free ↗</a><button class="menu" aria-controls="navlinks" aria-expanded="false">Menu ☰</button></nav></header><main id="main" class="wrap"><header class="page-hero"><div class="eyebrow">Reference / v0.5.0</div><h1>Every command. <span class="gradient">Explained.</span></h1><p>34 public commands and one internal navigation action, verified against the v0.5.0 manifest. Search by name, command ID, purpose or category.</p></header><div class="notice">Open the Command Palette with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> (macOS: <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), type <strong>ProblemDelta:</strong>, then choose the required command. Commands that work on a problem or source file may require a selected issue or eligible saved file.</div><div class="command-toolbar"><label class="sr-only" for="command-search">Search commands</label><input id="command-search" class="search" type="search" placeholder="Search commands, e.g. runtime, baseline, fix…"><span id="command-count" aria-live="polite">35 of 35 commands</span></div><div class="filter" aria-label="Command categories"><button data-filter="all" aria-pressed="true">All</button><button data-filter="Baseline" aria-pressed="false">Baseline</button><button data-filter="Navigation" aria-pressed="false">Navigation</button><button data-filter="Smart Fix" aria-pressed="false">Smart Fix</button><button data-filter="Runtime" aria-pressed="false">Runtime</button><button data-filter="Recovery" aria-pressed="false">Recovery</button><button data-filter="Reports" aria-pressed="false">Reports</button></div><p id="no-results" hidden>No matching commands. Try another search or category.</p><div class="commands"><article class="command" id="capture" data-category="Baseline"><span class="category">Baseline</span><h3>Capture / Reset Baseline</h3><code>problemdelta.capture</code><p style="margin-top:12px">Capture or reset the diagnostic baseline for the current scope.</p><div class="example"><strong>When to use:</strong> At the start of a task, use this to treat current observations as existing. Reset only when you want a new comparison point.</div><button class="copy" data-copy="ProblemDelta: Capture / Reset Baseline">Copy command name</button></article><article class="command" id="show" data-category="Baseline"><span class="category">Baseline</span><h3>Show Changes</h3><code>problemdelta.show</code><p style="margin-top:12px">Show the current diagnostic changes.</p><div class="example"><strong>When to use:</strong> After saving your file, compare newly reported problems with the baseline.</div><button class="copy" data-copy="ProblemDelta: Show Changes">Copy command name</button></article><article class="command" id="copy" data-category="Reports"><span class="category">Reports</span><h3>Copy Regression Report</h3><code>problemdelta.copy</code><p style="margin-top:12px">Copy the regression report to the clipboard.</p><div class="example"><strong>When to use:</strong> Review the copied report before sharing it with another person.</div><button class="copy" data-copy="ProblemDelta: Copy Regression Report">Copy command name</button></article><article class="command" id="refresh" data-category="Baseline"><span class="category">Baseline</span><h3>Preflight Scan / Refresh</h3><code>problemdelta.refresh</code><p style="margin-top:12px">Refresh diagnostics and request a preflight scan.</p><div class="example"><strong>When to use:</strong> Save a changed file, then run this before executing it.</div><button class="copy" data-copy="ProblemDelta: Preflight Scan / Refresh">Copy command name</button></article><article class="command" id="clear" data-category="Baseline"><span class="category">Baseline</span><h3>Clear Baseline</h3><code>problemdelta.clear</code><p style="margin-top:12px">Clear the current diagnostic baseline.</p><div class="example"><strong>When to use:</strong> Use when you no longer want the saved comparison point; automatic baseline behavior may capture another.</div><button class="copy" data-copy="ProblemDelta: Clear Baseline">Copy command name</button></article><article class="command" id="open" data-category="Navigation"><span class="category">Navigation / internal</span><h3>Open Problem</h3><code>problemdelta.open</code><p style="margin-top:12px">Internal navigation action used by problem items.</p><div class="example"><strong>When to use:</strong> Select Go to code on a mapped issue. This command is intentionally hidden from the Command Palette.</div></article><article class="command" id="next" data-category="Navigation"><span class="category">Navigation</span><h3>Next New Problem</h3><code>problemdelta.next</code><p style="margin-top:12px">Jump to the next newly reported problem.</p><div class="example"><strong>When to use:</strong> Use Alt+Shift+F8 to move forward through new diagnostics.</div><button class="copy" data-copy="ProblemDelta: Next New Problem">Copy command name</button></article><article class="command" id="previous" data-category="Navigation"><span class="category">Navigation</span><h3>Previous New Problem</h3><code>problemdelta.previous</code><p style="margin-top:12px">Jump to the previous newly reported problem.</p><div class="example"><strong>When to use:</strong> Use Alt+Shift+F7 to move backward through new diagnostics.</div><button class="copy" data-copy="ProblemDelta: Previous New Problem">Copy command name</button></article><article class="command" id="dashboard" data-category="Navigation"><span class="category">Navigation</span><h3>Open Dashboard</h3><code>problemdelta.dashboard</code><p style="margin-top:12px">Open the full ProblemDelta dashboard.</p><div class="example"><strong>When to use:</strong> Choose a project and explore Problems, Smart Fix, Runtime, History, Recovery or Settings.</div><button class="copy" data-copy="ProblemDelta: Open Dashboard">Copy command name</button></article><article class="command" id="explain" data-category="Smart Fix"><span class="category">Smart Fix</span><h3>Explain Problem</h3><code>problemdelta.explain</code><p style="margin-top:12px">Open a local explanation for the selected problem.</p><div class="example"><strong>When to use:</strong> Select a reported error and review its probable cause, evidence and investigation steps.</div><button class="copy" data-copy="ProblemDelta: Explain Problem">Copy command name</button></article><article class="command" id="prompt" data-category="Smart Fix"><span class="category">Smart Fix</span><h3>Copy Detailed AI Fix Prompt</h3><code>problemdelta.prompt</code><p style="margin-top:12px">Compose a detailed AI fix prompt locally for review and copying.</p><div class="example"><strong>When to use:</strong> Choose an issue, review the generated prompt, and share it manually only if you wish.</div><button class="copy" data-copy="ProblemDelta: Copy Detailed AI Fix Prompt">Copy command name</button></article><article class="command" id="fix" data-category="Smart Fix"><span class="category">Smart Fix</span><h3>Preview Smart Fix</h3><code>problemdelta.fix</code><p style="margin-top:12px">Review a suitable correction candidate, if available.</p><div class="example"><strong>When to use:</strong> Select an affected saved line, preview the diff, and confirm only if it preserves intent.</div><button class="copy" data-copy="ProblemDelta: Preview Smart Fix">Copy command name</button></article><article class="command" id="undo" data-category="Smart Fix"><span class="category">Smart Fix</span><h3>Undo Last Smart Fix</h3><code>problemdelta.undo</code><p style="margin-top:12px">Undo the last supported Smart Fix.</p><div class="example"><strong>When to use:</strong> After an unsuitable correction, use Undo Last Smart Fix; review source if it changed since the fix.</div><button class="copy" data-copy="ProblemDelta: Undo Last Smart Fix">Copy command name</button></article><article class="command" id="verify" data-category="Smart Fix"><span class="category">Smart Fix</span><h3>Verify Last Fix</h3><code>problemdelta.verify</code><p style="margin-top:12px">Recheck diagnostics associated with the last fix.</p><div class="example"><strong>When to use:</strong> After applying a correction, verify and run appropriate tests yourself.</div><button class="copy" data-copy="ProblemDelta: Verify Last Fix">Copy command name</button></article><article class="command" id="mode" data-category="Navigation"><span class="category">Navigation</span><h3>Switch Explanation Mode</h3><code>problemdelta.mode</code><p style="margin-top:12px">Switch between beginner and developer explanations.</p><div class="example"><strong>When to use:</strong> Choose simpler explanations while learning or additional technical evidence when debugging.</div><button class="copy" data-copy="ProblemDelta: Switch Explanation Mode">Copy command name</button></article><article class="command" id="focus" data-category="Navigation"><span class="category">Navigation</span><h3>Toggle Focus Mode</h3><code>problemdelta.focus</code><p style="margin-top:12px">Toggle focus on newly reported observations.</p><div class="example"><strong>When to use:</strong> Use when existing errors distract from the new problems you are investigating.</div><button class="copy" data-copy="ProblemDelta: Toggle Focus Mode">Copy command name</button></article><article class="command" id="checkpoint" data-category="Recovery"><span class="category">Recovery</span><h3>Save Diagnostic Checkpoint</h3><code>problemdelta.checkpoint</code><p style="margin-top:12px">Save a named diagnostic checkpoint.</p><div class="example"><strong>When to use:</strong> Before a substantial refactor, save a comparison checkpoint; it is not a source backup.</div><button class="copy" data-copy="ProblemDelta: Save Diagnostic Checkpoint">Copy command name</button></article><article class="command" id="restore" data-category="Recovery"><span class="category">Recovery</span><h3>Restore Diagnostic Checkpoint</h3><code>problemdelta.restore</code><p style="margin-top:12px">Restore a saved diagnostic checkpoint.</p><div class="example"><strong>When to use:</strong> Choose a checkpoint to restore its diagnostic comparison state, not an entire project.</div><button class="copy" data-copy="ProblemDelta: Restore Diagnostic Checkpoint">Copy command name</button></article><article class="command" id="export" data-category="Reports"><span class="category">Reports</span><h3>Export Report</h3><code>problemdelta.export</code><p style="margin-top:12px">Export a report in the supported format.</p><div class="example"><strong>When to use:</strong> Choose JSON or Markdown when prompted and review before sharing.</div><button class="copy" data-copy="ProblemDelta: Export Report">Copy command name</button></article><article class="command" id="ignore" data-category="Navigation"><span class="category">Navigation</span><h3>Ignore Problem</h3><code>problemdelta.ignore</code><p style="margin-top:12px">Hide a selected occurrence in ProblemDelta.</p><div class="example"><strong>When to use:</strong> Ignore a known intentional diagnostic without modifying the source or disabling VS Code diagnostics.</div><button class="copy" data-copy="ProblemDelta: Ignore Problem">Copy command name</button></article><article class="command" id="ignoreType" data-category="Navigation"><span class="category">Navigation</span><h3>Ignore Problem Category</h3><code>problemdelta.ignoreType</code><p style="margin-top:12px">Hide a matching diagnostic category in ProblemDelta.</p><div class="example"><strong>When to use:</strong> Use for recurring expected categories; restore visibility if circumstances change.</div><button class="copy" data-copy="ProblemDelta: Ignore Problem Category">Copy command name</button></article><article class="command" id="unignoreOne" data-category="Navigation"><span class="category">Navigation</span><h3>Unignore Problem</h3><code>problemdelta.unignoreOne</code><p style="margin-top:12px">Restore visibility for an ignored problem.</p><div class="example"><strong>When to use:</strong> Choose an ignored occurrence you want to investigate again.</div><button class="copy" data-copy="ProblemDelta: Unignore Problem">Copy command name</button></article><article class="command" id="unignore" data-category="Navigation"><span class="category">Navigation</span><h3>Reset Ignored Diagnostics</h3><code>problemdelta.unignore</code><p style="margin-top:12px">Reset ignored diagnostic filters.</p><div class="example"><strong>When to use:</strong> Use when you want ProblemDelta to show previously ignored observations again.</div><button class="copy" data-copy="ProblemDelta: Reset Ignored Diagnostics">Copy command name</button></article><article class="command" id="git" data-category="Recovery"><span class="category">Recovery</span><h3>Checkpoint Before Git Change</h3><code>problemdelta.git</code><p style="margin-top:12px">Create a diagnostic checkpoint before a Git change.</p><div class="example"><strong>When to use:</strong> Run before switching branches or making a large Git-related change.</div><button class="copy" data-copy="ProblemDelta: Checkpoint Before Git Change">Copy command name</button></article><article class="command" id="terminal" data-category="Runtime"><span class="category">Runtime</span><h3>Analyze Terminal or Test Output</h3><code>problemdelta.terminal</code><p style="margin-top:12px">Analyze pasted terminal or test output.</p><div class="example"><strong>When to use:</strong> If automatic capture is unavailable, paste a non-sensitive traceback and review recognized failures.</div><button class="copy" data-copy="ProblemDelta: Analyze Terminal or Test Output">Copy command name</button></article><article class="command" id="terminalBaseline" data-category="Runtime"><span class="category">Runtime</span><h3>Set Terminal Output Baseline</h3><code>problemdelta.terminalBaseline</code><p style="margin-top:12px">Set a comparison baseline for terminal output.</p><div class="example"><strong>When to use:</strong> Establish the expected runtime or test failures before investigating new ones.</div><button class="copy" data-copy="ProblemDelta: Set Terminal Output Baseline">Copy command name</button></article><article class="command" id="terminalClear" data-category="Runtime"><span class="category">Runtime</span><h3>Clear Terminal Output</h3><code>problemdelta.terminalClear</code><p style="margin-top:12px">Clear stored terminal output records.</p><div class="example"><strong>When to use:</strong> Remove old recorded failures when beginning a new investigation.</div><button class="copy" data-copy="ProblemDelta: Clear Terminal Output">Copy command name</button></article><article class="command" id="clearHistory" data-category="Recovery"><span class="category">Recovery</span><h3>Clear History and Recovery</h3><code>problemdelta.clearHistory</code><p style="margin-top:12px">Clear retained history and recovery data.</p><div class="example"><strong>When to use:</strong> Review the confirmation; exported reports or external backups are not replaced by this feature.</div><button class="copy" data-copy="ProblemDelta: Clear History and Recovery">Copy command name</button></article><article class="command" id="resetDashboard" data-category="Recovery"><span class="category">Recovery</span><h3>Reset Dashboard</h3><code>problemdelta.resetDashboard</code><p style="margin-top:12px">Reset dashboard tracking data.</p><div class="example"><strong>When to use:</strong> Use the confirmation dialog to understand the scope before clearing dashboard history.</div><button class="copy" data-copy="ProblemDelta: Reset Dashboard">Copy command name</button></article><article class="command" id="resetProject" data-category="Recovery"><span class="category">Recovery</span><h3>Reset Current Project</h3><code>problemdelta.resetProject</code><p style="margin-top:12px">Reset tracking for the current project.</p><div class="example"><strong>When to use:</strong> Use only when you want to clear the selected project’s stored tracking state.</div><button class="copy" data-copy="ProblemDelta: Reset Current Project">Copy command name</button></article><article class="command" id="resetAll" data-category="Recovery"><span class="category">Recovery</span><h3>Reset All Projects</h3><code>problemdelta.resetAll</code><p style="margin-top:12px">Reset tracking across all retained projects.</p><div class="example"><strong>When to use:</strong> Review the warning before clearing project-wide tracking data.</div><button class="copy" data-copy="ProblemDelta: Reset All Projects">Copy command name</button></article><article class="command" id="recovery" data-category="Recovery"><span class="category">Recovery</span><h3>Review / Restore Source Snapshot</h3><code>problemdelta.recovery</code><p style="margin-top:12px">Review and restore an eligible captured source snapshot.</p><div class="example"><strong>When to use:</strong> Inspect the before/after diff and restore only the intended file revision.</div><button class="copy" data-copy="ProblemDelta: Review / Restore Source Snapshot">Copy command name</button></article><article class="command" id="saveRecovery" data-category="Recovery"><span class="category">Recovery</span><h3>Create Source Recovery Point</h3><code>problemdelta.saveRecovery</code><p style="margin-top:12px">Create a source recovery point.</p><div class="example"><strong>When to use:</strong> Before editing an eligible file, create a recovery point; protected or secret-bearing files are excluded.</div><button class="copy" data-copy="ProblemDelta: Create Source Recovery Point">Copy command name</button></article><article class="command" id="search" data-category="Smart Fix"><span class="category">Smart Fix</span><h3>Search Error Online</h3><code>problemdelta.search</code><p style="margin-top:12px">Review a redacted search query and open it in the browser.</p><div class="example"><strong>When to use:</strong> For an unresolved error, check the query before sending it to the external search service.</div><button class="copy" data-copy="ProblemDelta: Search Error Online">Copy command name</button></article><article class="command" id="monitoredRun" data-category="Runtime"><span class="category">Runtime</span><h3>Run with ProblemDelta Monitoring</h3><code>problemdelta.monitoredRun</code><p style="margin-top:12px">Explicitly run a saved local Python or JavaScript file with managed output capture.</p><div class="example"><strong>When to use:</strong> In a trusted workspace, save the file and choose Run monitored; confirm execution and review Runtime records.</div><button class="copy" data-copy="ProblemDelta: Run with ProblemDelta Monitoring">Copy command name</button></article></div><section class="section"><div class="section-title"><div class="eyebrow">Settings / Manifest reference</div><h2>31 configuration entries.</h2></div><article class="prose"><div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>problemdelta.autoBaseline</code></td>
+<td><code>true</code></td>
+<td>Capture an initial per-project diagnostic baseline automatically.</td>
+</tr>
+<tr>
+<td><code>problemdelta.terminalMonitoring</code></td>
+<td><code>true</code></td>
+<td>Read supported integrated-terminal command output locally in trusted workspaces.</td>
+</tr>
+<tr>
+<td><code>problemdelta.predictiveAnalysis</code></td>
+<td><code>true</code></td>
+<td>Run bounded local risk checks on saved files.</td>
+</tr>
+<tr>
+<td><code>problemdelta.expandedAnalysis</code></td>
+<td><code>true</code></td>
+<td>Show category-specific offline explanations and investigation steps.</td>
+</tr>
+<tr>
+<td><code>problemdelta.severityClassification</code></td>
+<td><code>true</code></td>
+<td>Show estimated impact and evidence type.</td>
+</tr>
+<tr>
+<td><code>problemdelta.smartFix</code></td>
+<td><code>true</code></td>
+<td>Offer reviewable local and provider corrections.</td>
+</tr>
+<tr>
+<td><code>problemdelta.lightbulb</code></td>
+<td><code>true</code></td>
+<td>Contribute native VS Code Quick Fix actions for relevant issues.</td>
+</tr>
+<tr>
+<td><code>problemdelta.showExisting</code></td>
+<td><code>true</code></td>
+<td>Display baseline-existing issues and allow fixes.</td>
+</tr>
+<tr>
+<td><code>problemdelta.multiProject</code></td>
+<td><code>true</code></td>
+<td>Retain bounded per-project statistics locally for the all-project dashboard.</td>
+</tr>
+<tr>
+<td><code>problemdelta.sidebarGraph</code></td>
+<td><code>true</code></td>
+<td>Show problem distribution in the sidebar.</td>
+</tr>
+<tr>
+<td><code>problemdelta.changeTracking</code></td>
+<td><code>true</code></td>
+<td>Record saved source changes and diagnostic impact locally.</td>
+</tr>
+<tr>
+<td><code>problemdelta.recoverySnapshots</code></td>
+<td><code>true</code></td>
+<td>Store bounded local source snapshots for eligible files in trusted workspaces; sensitive files are always excluded.</td>
+</tr>
+<tr>
+<td><code>problemdelta.fixVerification</code></td>
+<td><code>true</code></td>
+<td>Allow diagnostic rechecks after changes.</td>
+</tr>
+<tr>
+<td><code>problemdelta.aiPrompts</code></td>
+<td><code>true</code></td>
+<td>Generate evidence-specific prompts locally; no AI API.</td>
+</tr>
+<tr>
+<td><code>problemdelta.onlineSearch</code></td>
+<td><code>true</code></td>
+<td>Offer explicit browser search with reviewed, redacted diagnostic terms.</td>
+</tr>
+<tr>
+<td><code>problemdelta.rootCauseGrouping</code></td>
+<td><code>true</code></td>
+<td>Group related issues by file and probable category.</td>
+</tr>
+<tr>
+<td><code>problemdelta.duplicateFiltering</code></td>
+<td><code>true</code></td>
+<td>Correlate matching editor, prediction and runtime evidence.</td>
+</tr>
+<tr>
+<td><code>problemdelta.recurrenceTracking</code></td>
+<td><code>true</code></td>
+<td>Count reappearing diagnostics and repeated runtime failures.</td>
+</tr>
+<tr>
+<td><code>problemdelta.healthCheck</code></td>
+<td><code>true</code></td>
+<td>Display analysis and terminal readiness.</td>
+</tr>
+<tr>
+<td><code>problemdelta.fileIndicators</code></td>
+<td><code>true</code></td>
+<td>Show neutral Explorer badges for saved-file issues.</td>
+</tr>
+<tr>
+<td><code>problemdelta.includeWarnings</code></td>
+<td><code>true</code></td>
+<td>Include reported warnings in baseline comparison.</td>
+</tr>
+<tr>
+<td><code>problemdelta.quietEditing</code></td>
+<td><code>true</code></td>
+<td>Freeze ProblemDelta results for dirty files until save or explicit scan; no typing-time alerts.</td>
+</tr>
+<tr>
+<td><code>problemdelta.highlight</code></td>
+<td><code>false</code></td>
+<td>Optional subtle marks on saved affected lines.</td>
+</tr>
+<tr>
+<td><code>problemdelta.inlineMessage</code></td>
+<td><code>false</code></td>
+<td>Optional inline messages when highlights are enabled.</td>
+</tr>
+<tr>
+<td><code>problemdelta.notifications</code></td>
+<td><code>false</code></td>
+<td>Optional notifications only after completed failed terminal commands.</td>
+</tr>
+<tr>
+<td><code>problemdelta.gitCheckpoints</code></td>
+<td><code>true</code></td>
+<td>Record diagnostic checkpoints when Git HEAD changes, when available.</td>
+</tr>
+<tr>
+<td><code>problemdelta.autoSessionCheckpoint</code></td>
+<td><code>true</code></td>
+<td>Record a diagnostic checkpoint at the first edit of an existing baseline.</td>
+</tr>
+<tr>
+<td><code>problemdelta.performanceMode</code></td>
+<td><code>true</code></td>
+<td>Use conservative file and history limits for large projects.</td>
+</tr>
+<tr>
+<td><code>problemdelta.searchFilters</code></td>
+<td><code>true</code></td>
+<td>Show dashboard search and severity/source filters.</td>
+</tr>
+<tr>
+<td><code>problemdelta.privacyProtection</code></td>
+<td><code>true</code></td>
+<td>Deprecated compatibility setting. Sensitive-file exclusions and recovery secret screening are always enforced.</td>
+</tr>
+<tr>
+<td><code>problemdelta.refreshDelay</code></td>
+<td><code>600</code></td>
+<td>Diagnostic refresh debounce in milliseconds.</td>
+</tr>
+</tbody>
+</table></div>
+</article></section></main><footer class="footer"><div class="wrap"><div class="foot-grid"><div><a href="index.html" class="brand"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><p style="margin-top:15px">Independent, local-first debugging for Visual Studio Code. Free and open source under MIT.</p></div><div><h3>Explore</h3><a href="guide.html">Getting started</a><a href="commands.html">Command reference</a><a href="privacy.html">Privacy & safety</a><a href="help.html">Troubleshooting</a></div><div><h3>Project</h3><a href="https://github.com/itzQuicksilver/ProblemDelta">GitHub repository ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Visual Studio Marketplace ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues/3">Public roadmap issue ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues">Report a bug ↗</a></div></div><div class="foot-end"><span>Developed by <a href="https://github.com/itzQuicksilver"><strong>Quicksilver</strong></a> · Hosted on GitHub Pages · <a href="https://github.com/itzQuicksilver/ProblemDelta/blob/main/LICENSE">MIT License</a></span><button class="motion-toggle" aria-pressed="false">Pause motion</button></div></div></footer></body></html>

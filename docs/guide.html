@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Install and configure ProblemDelta; learn baselines, preflight and settings."><meta name="theme-color" content="#050b14"><title>Documentation | ProblemDelta</title><link rel="icon" type="image/png" href="assets/logo.png"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="ambient" aria-hidden="true"><canvas id="network"></canvas></div><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="guide.html" aria-current="page">Docs</a><a href="commands.html">Commands</a><a href="languages.html">Languages</a><a href="changelog.html">Changelog</a><a href="roadmap.html">Roadmap</a><a href="help.html">Help</a></div><a class="btn small install-top" href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Install free ↗</a><button class="menu" aria-controls="navlinks" aria-expanded="false">Menu ☰</button></nav></header><main id="main" class="wrap"><header class="page-hero"><div class="eyebrow">Documentation / Getting started</div><h1>Your first <span class="gradient">debugging session.</span></h1><p>Follow the current release guide, learn how baselines work, and configure the extension for your workflow.</p></header><div class="doc-layout"><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#topic-1">🚀 Start here — how to use ProblemDelta in five minutes</a><a href="#topic-7">🎯 What is a baseline and why does it matter?</a><a href="#topic-8">⚙️ Settings — customise your experience</a></aside><article class="prose"><h2 id="topic-1">🚀 Start here — how to use ProblemDelta in five minutes</h2>
+<h3 id="topic-2">📥 1. Install and open a project folder</h3>
+<ul>
+<li>In VS Code, click <strong>Extensions</strong> (<code>Ctrl+Shift+X</code> on Windows/Linux, <code>Cmd+Shift+X</code> on macOS). Search for <strong>ProblemDelta</strong> by <strong>Quicksilver</strong>. For a local release, select <code>…</code> → <strong>Install from VSIX</strong> and choose the downloaded file. Use VS Code 1.93 or newer. For stronger Python prediction, have Python 3.10+ available locally (preferably selected in the Microsoft Python extension).</li>
+<li>Click <strong>File → Open Folder</strong> and select the folder containing your code. Trust only folders you know are safe. Basic read-only analysis is available without trust; terminal monitoring, source snapshots and edits require trust.</li>
+<li>Open a source file and check the language indicator. Install the usual language extension if needed (see the language table below). ProblemDelta augments these tools rather than replacing them.</li>
+</ul>
+<h3 id="topic-3">🔍 2. Let your language tools get ready</h3>
+<p>Open <strong>View → Problems</strong> (<code>Ctrl+Shift+M</code> on Windows/Linux, <code>Cmd+Shift+M</code> on macOS). Wait until the language server has finished checking. A clean project is fine; zero reported problems can also mean a checker has not finished or is unavailable.</p>
+<h3 id="topic-4">🎯 3. Let ProblemDelta capture a baseline automatically</h3>
+<p>Click the original ProblemDelta icon in the Activity Bar. An initial baseline is captured after a short initialization delay or before the first observed edit, whichever comes first. A zero-error baseline is valid. If a language server starts later, use <strong>Capture baseline</strong> once its initial checks finish. Reopening a project does not silently replace its existing baseline.</p>
+<p>Prefer to capture manually? Use the sidebar's <strong>Capture baseline</strong> button, or search <strong>ProblemDelta: Capture / Reset Baseline</strong> in the Command Palette (<code>Ctrl+Shift+P</code> / <code>Cmd+Shift+P</code>).</p>
+<h3 id="topic-5">📊 4. Open the dashboard — even with zero errors</h3>
+<p>Click <strong>Dashboard</strong> in the sidebar or run <strong>ProblemDelta: Open Dashboard</strong> from the Command Palette. The dashboard opens in its own editor tab. Keep it open beside your code to see problem counts, graph history, runtime records and project readiness. The project selector lets you switch between open projects and last-known summaries.</p>
+<h3 id="topic-6">🛠️ 5. Save, investigate and verify</h3>
+<p>Save a file to run bounded local prediction; use <strong>Preflight scan</strong> when you want an explicit check before running. ProblemDelta is quiet while you type by default and does not block execution. Open an issue, review the cause, try <strong>Preview fix</strong>, and run your own tests to verify the correction. If no suitable fix exists, use <strong>AI prompt</strong> or <strong>Search online</strong>.</p>
+<blockquote>
+<p>💡 <strong>Already using ProblemDelta?</strong> Your existing explicit VS Code settings still take precedence. Open Settings to check automatic capture, existing-problem assistance and quiet editing after updating.</p>
+</blockquote>
+<h2 id="topic-7">🎯 What is a baseline and why does it matter?</h2>
+<p>A baseline is a reference set of reported editor errors and warnings. It is not a copy of the source or a promise of correctness. For example, if a project starts with ten reported diagnostics and a change introduces two more, the dashboard distinguishes the ten existing observations from the two new ones. Existing observations remain selectable for explanations and fixes. If a diagnostic disappears, the dashboard says <em>no longer reported</em> rather than <em>fixed</em> until you verify behavior yourself.</p>
+<p>Each open workspace folder has its own baseline. Reopening a known folder does not overwrite its baseline. Archived project summaries are local, bounded and labelled last-known, not live. A different workspace arrangement can have different local baseline storage.</p>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting work in a new folder</td>
+<td>Let automatic baseline capture run; confirm language tools are ready.</td>
+</tr>
+<tr>
+<td>Project already has errors</td>
+<td>Select Existing in Problems; get explanations and fixes without resetting the baseline.</td>
+</tr>
+<tr>
+<td>Editing the same task</td>
+<td>Keep the baseline; use save-time analysis and Preflight scan.</td>
+</tr>
+<tr>
+<td>An expected diagnostic is distracting</td>
+<td>Ignore that occurrence or category; unignore when needed.</td>
+</tr>
+<tr>
+<td>Starting a fresh task</td>
+<td>Use Capture / Reset Baseline, or reset dashboard history separately.</td>
+</tr>
+<tr>
+<td>Reopening a project</td>
+<td>Existing local baseline and retained history are reused.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="topic-8">⚙️ Settings — customise your experience</h2>
+<p><strong>When it helps:</strong> Keep the parts of ProblemDelta you need and turn off the rest. For example, disable recovery if you prefer Git-only backups or turn off browser search while working offline.</p>
+<p>Open ProblemDelta Dashboard → Settings, or use VS Code Settings and search <code>problemdelta</code>. The dashboard uses user-level settings; workspace overrides take precedence. The <a href="https://github.com/itzQuicksilver/ProblemDelta/blob/main/FEATURES.md">feature reference</a> contains the individual switches and command list. Existing shortcuts Alt+Shift+F8 and Alt+Shift+F7 navigate new diagnostics.</p>
+<p><img alt="Dashboard feature switches for automatic baseline, terminal monitoring, prediction, Smart Fix and more" loading="lazy" src="assets/previews/v050-settings.png"/></p>
+<p><em>Excerpt from the v0.5.0 Settings webview rendered with the actual default feature values; scroll to see the remaining switches and reset controls.</em></p>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Default experience</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅ Automatic baseline, runtime monitoring, prediction, Smart Fix, Lightbulb</td>
+<td>Enabled by default; independently configurable</td>
+</tr>
+<tr>
+<td>✅ Project graphs, history, recovery, detailed AI prompts and search</td>
+<td>Enabled by default; independently configurable</td>
+</tr>
+<tr>
+<td>🔇 Quiet editing</td>
+<td>Enabled by default</td>
+</tr>
+<tr>
+<td>🎨 Inline highlights, inline messages, automatic failure notifications</td>
+<td>Disabled by default; opt in</td>
+</tr>
+<tr>
+<td>🛡️ Recognized sensitive-file exclusions and credential screening for recovery</td>
+<td>Mandatory; cannot be disabled</td>
+</tr>
+</tbody>
+</table></div>
+</article></div><div class="cta"><div><h2>Looking for a specific command?</h2><p>Search all registered commands and usage examples.</p></div><a class="btn" href="commands.html">Command reference →</a></div></main><footer class="footer"><div class="wrap"><div class="foot-grid"><div><a href="index.html" class="brand"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><p style="margin-top:15px">Independent, local-first debugging for Visual Studio Code. Free and open source under MIT.</p></div><div><h3>Explore</h3><a href="guide.html">Getting started</a><a href="commands.html">Command reference</a><a href="privacy.html">Privacy & safety</a><a href="help.html">Troubleshooting</a></div><div><h3>Project</h3><a href="https://github.com/itzQuicksilver/ProblemDelta">GitHub repository ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Visual Studio Marketplace ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues/3">Public roadmap issue ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues">Report a bug ↗</a></div></div><div class="foot-end"><span>Developed by <a href="https://github.com/itzQuicksilver"><strong>Quicksilver</strong></a> · Hosted on GitHub Pages · <a href="https://github.com/itzQuicksilver/ProblemDelta/blob/main/LICENSE">MIT License</a></span><button class="motion-toggle" aria-pressed="false">Pause motion</button></div></div></footer></body></html>

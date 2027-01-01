@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Complete recorded release history and the upcoming v0.6.0 plan."><meta name="theme-color" content="#050b14"><title>Changelog | ProblemDelta</title><link rel="icon" type="image/png" href="assets/logo.png"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="ambient" aria-hidden="true"><canvas id="network"></canvas></div><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="guide.html">Docs</a><a href="commands.html">Commands</a><a href="languages.html">Languages</a><a href="changelog.html" aria-current="page">Changelog</a><a href="roadmap.html">Roadmap</a><a href="help.html">Help</a></div><a class="btn small install-top" href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Install free ↗</a><button class="menu" aria-controls="navlinks" aria-expanded="false">Menu ☰</button></nav></header><main id="main" class="wrap"><header class="page-hero"><div class="eyebrow">Releases / Version history</div><h1>Every step <span class="gradient">forward.</span></h1><p>The complete source/package changelog, from the first diagnostic baseline to the Refinement Update.</p></header><div class="cta" style="margin-top:0"><div><div class="eyebrow">Upcoming / Planned</div><h2>v0.6.0 — The Intelligence Update</h2><p>15,000-pattern target, Smart Fix 2.0, optional online research, lazy loading and runtime improvements. These are planned, not shipped.</p></div><a href="roadmap.html" class="btn">View upcoming plan →</a></div><div class="doc-layout"><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#topic-1">v0.5.0 — The Refinement Update</a><a href="#topic-2">v0.4.2 — First-time user experience &amp; visual documentation</a><a href="#topic-3">v0.4.1 — Original branding restored</a><a href="#topic-5">v0.4.0 — Intelligent debugging and runtime awareness (local release candidate)</a><a href="#topic-6">v0.3.2 — Getting started and feature discovery</a><a href="#topic-7">v0.3.1 — Visual documentation and release history</a><a href="#topic-10">v0.3.0 — Debugging companion</a><a href="#topic-11">v0.2.0 — Clearer onboarding and Marketplace overview</a><a href="#topic-12">v0.1.0 — Initial release</a></aside><article class="prose"><p>All version entries below describe the source/package history; Marketplace publication dates are not asserted.</p>
+<h2 id="topic-1">v0.5.0 — The Refinement Update</h2>
+<ul>
+<li>🛠️ Bug fixes: improved saved-file prediction across supported languages, compiler/runtime capture, contextual explanations, Smart Fix and verification; strengthened cross-language regression coverage.</li>
+<li>🎨 Improved UI: compact responsive sidebar, clearer dashboard, restored problem history and file-health overview, and organized settings. Original branding and privacy protections retained.</li>
+</ul>
+<h2 id="topic-2">v0.4.2 — First-time user experience &amp; visual documentation</h2>
+<ul>
+<li>Reworked GitHub README and Marketplace Details around practical use cases, installation, first baseline, navigation, explanations, Smart Fix, runtime, recovery and feature settings.</li>
+<li>Added current dashboard and sidebar overview/Smart Fix webview previews, runtime, history, recovery and settings captures with neutral demonstration data.</li>
+<li>Added an illustrated native VS Code Lightbulb / Quick Fix workflow using the actual registered action labels and an offline generated AI prompt excerpt.</li>
+<li>Preserved the original logo, Activity Bar icon, historical illustrations, publisher identity and all previous release entries.</li>
+<li>Kept the Safety &amp; Privacy section prominent. No debugging, terminal, recovery or privacy logic changed; version labels and documentation were updated.</li>
+</ul>
+<h2 id="topic-3">v0.4.1 — Original branding restored</h2>
+<h3 id="topic-4">🎨 Branding &amp; visual documentation</h3>
+<ul>
+<li>Restored the exact original extension/Marketplace PNG icon and monochrome Activity Bar SVG from the official v0.3.2 VSIX supplied by the project owner, without redrawing or converting the artwork.</li>
+<li>Restored all three original preview images. They are historical v0.3.2 previews, not screenshots of the new dashboard.</li>
+<li>Preserved the original publisher, extension ID, display name, Activity Bar identity, licence, existing public commands and settings keys, and exact earlier changelog entries.</li>
+<li>Retained the v0.4.0 diagnostic engine, terminal monitoring, Smart Fix, privacy protections, quiet editing, recovery and redesigned theme-aware dashboard. This is a branding and packaging patch, not a rollback to v0.3.2.</li>
+<li>Updated README/Marketplace Details, feature reference, version labels, and packaging checks. Added regression checks for the original asset hashes.</li>
+<li>Restored the emoji-led feature walkthrough, inline original illustrations, language-provider table and beginner-friendly FAQs; added five current webview previews rendered from the actual v0.4.1 dashboard code with sample data. Historical illustrations remain clearly identified. No runtime code changed in this documentation refresh.</li>
+</ul>
+<h2 id="topic-5">v0.4.0 — Intelligent debugging and runtime awareness (local release candidate)</h2>
+<ul>
+<li>Added 112 offline diagnostic explanation categories with cause-specific investigation steps, verification advice, and estimated impact. All provider-reported error/warning codes remain visible even when no specialized rule matches.</li>
+<li>Added save-time predictive checks, including a bundled TypeScript 5.8.3 JavaScript/TypeScript parser, Python spelling and block-header checks, JSON syntax/duplicate keys, selected YAML, HTML, CSS, SQL and literal arithmetic risks. These are bounded checks, not a whole-program verifier.</li>
+<li>Enabled automatic baselines and supported terminal shell-execution monitoring by default. Expanded stack-frame, compiler, test, dependency and nonzero-exit recognition.</li>
+<li>Added a theme-aware dashboard and sidebar with live counts, charts, open and archived project summaries, problem explorer, smart fixes, runtime, change history, recovery and centralized feature switches.</li>
+<li>Added quiet editing defaults: no added editor squiggles, whole-line background or automatic popups while typing. Saved results and manual preflight scans are available without blocking execution.</li>
+<li>Added existing-problem assistance, per-occurrence/category ignoring, scoped resets, recurrence counts, potential root-cause groups, correlation and search/filter controls.</li>
+<li>Added native Quick Fix actions, more local reviewable edit candidates, supported provider fixes, source diff previews and explicit confirmation. Added bounded source snapshots, save-change history, guarded undo and restoration.</li>
+<li>Added context-specific AI prompt composition with observed evidence, probable causes, investigation and verification instructions, optional nearby code, and reviewed browser search. No AI API or account.</li>
+<li>Made sensitive-file exclusions mandatory before source-text access, including <code>.env</code> variants, <code>.gitignore</code>, credential files and private keys. Added mandatory best-effort credential screening for recovery snapshots, filtering of previously stored protected snapshots, regression tests and a prominent Safety &amp; Privacy section in the README/Marketplace Details.</li>
+<li>Raised VS Code minimum version to 1.93 for stable shell-execution integration; retained extension ID, legacy baseline migration, and prior public command IDs. Source assets were reconstructed from accessible public source rather than a byte-for-byte repository checkout. See RELEASE-REPORT.md for verification and remaining limitations.</li>
+</ul>
+<h2 id="topic-6">v0.3.2 — Getting started and feature discovery</h2>
+<ul>
+<li>Added a detailed setup guide, zero-error baseline example, nonzero baseline example, dashboard walkthrough and troubleshooting for missing commands.</li>
+<li>Added a dedicated supported-languages section, full command and settings reference, and more detailed feature instructions.</li>
+<li>Explicitly exposed all 25 public commands in the Command Palette; retained the internal Open Problem command for tree navigation. Added explicit command activation events.</li>
+<li>Added an Open Dashboard action to the successful baseline-capture notification. The dashboard toolbar command remains available before and after capturing a baseline.</li>
+<li>Added public GitHub repository, homepage and issue links; Marketplace documentation uses HTTPS image URLs for the repository's existing preview paths.</li>
+<li>No changes to diagnostic identity, fix rules, history storage or settings defaults. The earlier report of missing dashboard commands requires a real VS Code installation check; the exact cause has not been established.</li>
+</ul>
+<h2 id="topic-7">v0.3.1 — Visual documentation and release history</h2>
+<h3 id="topic-8">✨ Improved</h3>
+<ul>
+<li>Added a dashboard image rendered from the actual dashboard layout using sample data.</li>
+<li>Added illustrated Smart Fix, inline highlighting, Beginner Mode and AI Fix Prompt workflows.</li>
+<li>Added a visual feature overview, emoji section headings, quick-start guidance, command reference and FAQs.</li>
+<li>Expanded settings descriptions in the VS Code Features panel without renaming commands or changing settings defaults.</li>
+<li>Expanded v0.2.0 and v0.1.0 history using the original release notes.</li>
+</ul>
+<h3 id="topic-9">🔒 Unchanged</h3>
+<ul>
+<li>Diagnostic engine, dashboard runtime, Smart Fix logic, commands, keybindings and data storage remain unchanged from v0.3.0.</li>
+<li>No new runtime dependencies, network requests or AI services.</li>
+<li>Experimental terminal, test and dependency analysis retains its existing limitations.</li>
+</ul>
+<h2 id="topic-10">v0.3.0 — Debugging companion</h2>
+<ul>
+<li>Added new-only inline line highlights, severity colours, overview ruler markers, navigation shortcuts, focus mode and file badges.</li>
+<li>Added offline Beginner/Developer explanations, structured AI Fix Prompt with optional code context, and previewable Smart Fix for narrow Python indentation cases and small provider quick fixes; undo and diagnostic recheck included.</li>
+<li>Added a theme-aware dashboard with live counts, history chart, timeline, file health, checkpoints and optional error notifications.</li>
+<li>Added named checkpoints, optional first-edit baseline and best-effort Git HEAD checkpoints; manual pre-Git checkpoint command.</li>
+<li>Added JSON/Markdown export, ignored-diagnostic controls and local history deletion.</li>
+<li>Added experimental pasted/opt-in shell output analysis, test failure comparison and missing dependency recognition. These are pattern-based, not full runtime/test/dependency integrations.</li>
+<li>Redesigned branding and expanded beginner-friendly documentation. No runtime dependencies or AI API.</li>
+<li>Preserved publisher, extension ID and existing baseline storage key.</li>
+</ul>
+<h2 id="topic-11">v0.2.0 — Clearer onboarding and Marketplace overview</h2>
+<ul>
+<li>Expanded the overview with a practical example, detailed feature explanations, a TypeScript walkthrough, commands, settings, privacy and limitations.</li>
+<li>Improved the display name, description, search keywords and sidebar welcome instructions.</li>
+<li>The diagnostic comparison engine and runtime behavior are unchanged from 0.1.0.</li>
+</ul>
+<h2 id="topic-12">v0.1.0 — Initial release</h2>
+<ul>
+<li>Initial release: persistent diagnostic baseline, live comparison, sidebar navigation, status counts and Markdown report export.</li>
+</ul>
+</article></div></main><footer class="footer"><div class="wrap"><div class="foot-grid"><div><a href="index.html" class="brand"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><p style="margin-top:15px">Independent, local-first debugging for Visual Studio Code. Free and open source under MIT.</p></div><div><h3>Explore</h3><a href="guide.html">Getting started</a><a href="commands.html">Command reference</a><a href="privacy.html">Privacy & safety</a><a href="help.html">Troubleshooting</a></div><div><h3>Project</h3><a href="https://github.com/itzQuicksilver/ProblemDelta">GitHub repository ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Visual Studio Marketplace ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues/3">Public roadmap issue ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues">Report a bug ↗</a></div></div><div class="foot-end"><span>Developed by <a href="https://github.com/itzQuicksilver"><strong>Quicksilver</strong></a> · Hosted on GitHub Pages · <a href="https://github.com/itzQuicksilver/ProblemDelta/blob/main/LICENSE">MIT License</a></span><button class="motion-toggle" aria-pressed="false">Pause motion</button></div></div></footer></body></html>

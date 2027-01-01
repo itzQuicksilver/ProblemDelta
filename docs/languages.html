@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Verified language support and analysis depth for the stable release."><meta name="theme-color" content="#050b14"><title>Language support | ProblemDelta</title><link rel="icon" type="image/png" href="assets/logo.png"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="ambient" aria-hidden="true"><canvas id="network"></canvas></div><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="guide.html">Docs</a><a href="commands.html">Commands</a><a href="languages.html" aria-current="page">Languages</a><a href="changelog.html">Changelog</a><a href="roadmap.html">Roadmap</a><a href="help.html">Help</a></div><a class="btn small install-top" href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Install free ↗</a><button class="menu" aria-controls="navlinks" aria-expanded="false">Menu ☰</button></nav></header><main id="main" class="wrap"><header class="page-hero"><div class="eyebrow">Language coverage / v0.5.0</div><h1>17 languages. <span class="gradient">One companion.</span></h1><p>ProblemDelta tracks provider diagnostics across languages. Native analysis depth is language- and tool-dependent.</p></header><div class="languages" style="margin-bottom:32px"><div class="language"><span>Py</span>Python</div><div class="language"><span>JS</span>JavaScript</div><div class="language"><span>TS</span>TypeScript</div><div class="language"><span>Jv</span>Java</div><div class="language"><span>C</span>C</div><div class="language"><span>C++</span>C++</div><div class="language"><span>C#</span>C#</div><div class="language"><span>Rs</span>Rust</div><div class="language"><span>Go</span>Go</div><div class="language"><span>HT</span>HTML</div><div class="language"><span>CSS</span>CSS</div><div class="language"><span>PHP</span>PHP</div><div class="language"><span>Rb</span>Ruby</div><div class="language"><span>Dt</span>Dart</div><div class="language"><span>{}</span>JSON</div><div class="language"><span>YML</span>YAML</div><div class="language"><span>SQL</span>SQL</div></div><div class="doc-layout"><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#topic-1">🌐 Supported languages</a></aside><article class="prose"><h2 id="topic-1">🌐 Supported languages</h2>
+<p>Python, JavaScript, TypeScript, Java, C, C++, C#, Rust, Go, HTML, CSS, PHP, Ruby, Dart, JSON, YAML and SQL. JSX/TSX and JSONC editor IDs are also accepted variants. All reported VS Code errors/warnings can be tracked regardless of language; specialized local rules and predictions are limited to the documented categories. Full semantics, dependencies, framework-specific rules and project-wide compiler checks require the normal language tools. See <a href="https://github.com/itzQuicksilver/ProblemDelta/blob/main/FEATURES.md">FEATURES.md</a> and the generated <a href="https://github.com/itzQuicksilver/ProblemDelta/blob/main/RULE-CATALOG.md">rule catalog</a>.</p>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Example diagnostic provider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🐍 Python</td>
+<td>Python / Pylance</td>
+</tr>
+<tr>
+<td>🟨 JavaScript</td>
+<td>Built-in JavaScript support / ESLint</td>
+</tr>
+<tr>
+<td>🔷 TypeScript</td>
+<td>Built-in TypeScript support / ESLint</td>
+</tr>
+<tr>
+<td>☕ Java</td>
+<td>Language Support for Java</td>
+</tr>
+<tr>
+<td>⚙️ C / C++</td>
+<td>C/C++ extension / clangd</td>
+</tr>
+<tr>
+<td>🟣 C#</td>
+<td>C# extension</td>
+</tr>
+<tr>
+<td>🦀 Rust</td>
+<td>rust-analyzer</td>
+</tr>
+<tr>
+<td>🔵 Go</td>
+<td>Go extension</td>
+</tr>
+<tr>
+<td>🌐 HTML / CSS</td>
+<td>Built-in HTML / CSS support</td>
+</tr>
+<tr>
+<td>🐘 PHP</td>
+<td>PHP language support</td>
+</tr>
+<tr>
+<td>💎 Ruby</td>
+<td>Ruby LSP</td>
+</tr>
+<tr>
+<td>🦋 Dart</td>
+<td>Dart extension</td>
+</tr>
+<tr>
+<td>📋 JSON / YAML</td>
+<td>Built-in JSON support / YAML extension</td>
+</tr>
+<tr>
+<td>🗃️ SQL</td>
+<td>Compatible SQL dialect extension</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are the same 17 target languages, grouped for readability. Coverage varies by language and installed tooling. ProblemDelta never interprets an empty problem list as proof that a project is correct.</p>
+<h3 id="topic-2">🧠 Standalone analysis coverage</h3>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Offline local checks</th>
+<th>Additional local tool, when installed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>AST/scope, syntax, known members, calls and selected runtime risks</td>
+<td>Python 3.10+</td>
+</tr>
+<tr>
+<td>JavaScript / TypeScript</td>
+<td>Bundled syntax and single-file semantic checks, known standard declarations</td>
+<td>None required for bundled checker</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>Common API/keyword/nearby-name checks, delimiters, literal failures</td>
+<td>JDK 11+ in-memory compiler parse/attribution</td>
+</tr>
+<tr>
+<td>C / C++</td>
+<td>Common API/keyword/name checks and selected structural/literal errors</td>
+<td>Clang or GCC syntax/type checks for isolated eligible files</td>
+</tr>
+<tr>
+<td>C# / Rust / Dart</td>
+<td>Common known-member, spelling, nearby-name, structural and selected literal checks</td>
+<td>Normal VS Code language provider for deeper syntax/types</td>
+</tr>
+<tr>
+<td>Go</td>
+<td>Common imported-package/member and nearby-name checks</td>
+<td>gofmt parser; full types require Go provider</td>
+</tr>
+<tr>
+<td>PHP / Ruby</td>
+<td>Selected functions, methods, structural or literal failures</td>
+<td>PHP lint / Ruby syntax check</td>
+</tr>
+<tr>
+<td>HTML / CSS</td>
+<td>Selected tag, attribute, nesting, property and value checks</td>
+<td>Built-in language provider for broader standards coverage</td>
+</tr>
+<tr>
+<td>JSON / YAML</td>
+<td>Strict JSON/JSONC parsing and duplicate keys; selected YAML block/indentation checks</td>
+<td>YAML provider for full grammar/schema</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>Selected keyword, missing-clause and delimiter checks</td>
+<td>Dialect-aware provider for database/schema validation</td>
+</tr>
+</tbody>
+</table></div>
+<p>The extra local native checks run on eligible saved files in trusted workspaces; they do not install tools, invoke project build scripts, load project plugins, run project code or resolve external dependencies. C/C++ files with project includes or complex preprocessor directives skip the isolated compiler check for safety. Large files are bounded. Native tool versions, library types and dynamic behavior can vary, so normal language extensions remain recommended. Source corrections are always reviewable. No new language has been added.</p>
+</article></div></main><footer class="footer"><div class="wrap"><div class="foot-grid"><div><a href="index.html" class="brand"><img src="assets/logo.png" alt="" width="36" height="36">ProblemDelta</a><p style="margin-top:15px">Independent, local-first debugging for Visual Studio Code. Free and open source under MIT.</p></div><div><h3>Explore</h3><a href="guide.html">Getting started</a><a href="commands.html">Command reference</a><a href="privacy.html">Privacy & safety</a><a href="help.html">Troubleshooting</a></div><div><h3>Project</h3><a href="https://github.com/itzQuicksilver/ProblemDelta">GitHub repository ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=Quicksilver.problemdelta">Visual Studio Marketplace ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues/3">Public roadmap issue ↗</a><a href="https://github.com/itzQuicksilver/ProblemDelta/issues">Report a bug ↗</a></div></div><div class="foot-end"><span>Developed by <a href="https://github.com/itzQuicksilver"><strong>Quicksilver</strong></a> · Hosted on GitHub Pages · <a href="https://github.com/itzQuicksilver/ProblemDelta/blob/main/LICENSE">MIT License</a></span><button class="motion-toggle" aria-pressed="false">Pause motion</button></div></div></footer></body></html>
