@@ -1,8 +1,8 @@
 {
   "name": "problemdelta",
-  "displayName": "ProblemDelta — Debugging Companion",
+  "displayName": "ProblemDelta \u2014 Debugging Companion",
   "description": "Offline error intelligence, runtime analysis, reviewable fixes, project history and recovery. Quiet by default, privacy-first.",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "publisher": "Quicksilver",
   "license": "MIT",
   "engines": {
@@ -72,7 +72,8 @@
     "onCommand:problemdelta.resetAll",
     "onCommand:problemdelta.recovery",
     "onCommand:problemdelta.saveRecovery",
-    "onCommand:problemdelta.search"
+    "onCommand:problemdelta.search",
+    "onCommand:problemdelta.monitoredRun"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -269,6 +270,12 @@
         "command": "problemdelta.search",
         "title": "Search Error Online",
         "category": "ProblemDelta"
+      },
+      {
+        "command": "problemdelta.monitoredRun",
+        "title": "Run with ProblemDelta Monitoring",
+        "category": "ProblemDelta",
+        "icon": "$(play)"
       }
     ],
     "viewsContainers": {
@@ -393,6 +400,9 @@
         },
         {
           "command": "problemdelta.search"
+        },
+        {
+          "command": "problemdelta.monitoredRun"
         }
       ],
       "view/title": [
@@ -415,6 +425,13 @@
           "command": "problemdelta.copy",
           "when": "view == problemdelta.results",
           "group": "navigation@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "problemdelta.monitoredRun",
+          "when": "resourceLangId == python || resourceLangId == javascript",
+          "group": "navigation@80"
         }
       ]
     },

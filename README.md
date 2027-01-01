@@ -1,7 +1,7 @@
 # 🔺 ProblemDelta — Debugging Companion
 
 **🔍 Detect. 🎯 Highlight. 💡 Understand. 🛠️ Fix.**  
-By Quicksilver · Free · Privacy-first · Local processing · **v0.4.2**
+By Quicksilver · Free · Privacy-first · Local processing · **v0.5.0**
 
 **🔮 Predict before you run. 🖥️ Understand runtime failures. 🛡️ Recover with confidence.**
 
@@ -27,7 +27,7 @@ Built for students learning their first programming language, independent develo
 
 ## 📊 Meet your dashboard
 
-![ProblemDelta dashboard showing project tabs, counts, distribution and timeline](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-dashboard.png)
+![ProblemDelta dashboard showing project selection, history, diagnostic timeline and file health](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v050-dashboard.png)
 
 *Current dashboard webview rendered with demonstration data. Actual colours follow your VS Code theme.*
 
@@ -35,15 +35,15 @@ Built for students learning their first programming language, independent develo
 
 The Activity Bar icon opens ProblemDelta's sidebar. It is a compact workspace companion: see counts and readiness, capture a baseline, perform a preflight scan and open the full dashboard. Its tabs let you investigate problems and runtime records without switching away from your editor.
 
-![Current sidebar showing baseline readiness and problem distribution](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-sidebar.png)
+![Current sidebar showing baseline readiness and expandable problem groups](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v050-sidebar.png)
 
-![Current sidebar Smart Fix tab with an expanded example issue](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-sidebar-fix.png)
+![Current sidebar Smart Fix tab with an expanded example issue](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v050-sidebar-fix.png)
 
 *Current sidebar webviews rendered with sample data. These and the dashboard captures are browser-rendered previews of the extension's own UI, not screenshots from a live VS Code installation.*
 
-## 🆕 What’s new in v0.4.2
+## 🆕 What’s improved in v0.5.0
 
-This documentation update makes the advanced dashboard, sidebar, native Quick Fix, runtime, recovery and privacy workflows easier to discover for first-time users. The original logo, Activity Bar icon, and existing debugging features are unchanged. See the [full changelog](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CHANGELOG.md) for earlier versions.
+The Refinement Update focuses on making existing workflows more dependable: better contextual predictions, interpreter-suggested corrections, runtime capture and a compact, responsive interface inspired by the original dashboard. The original logo, Activity Bar icon and offline-first identity are unchanged. See the [full changelog](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CHANGELOG.md) for earlier versions.
 
 ## 🔒 Safety & Privacy — Your code stays on your device
 
@@ -58,7 +58,7 @@ ProblemDelta's analysis, error explanations, predictions, Smart Fix suggestions 
 
 These exclusions are mandatory and cannot be disabled in Settings. Otherwise eligible source revisions are also screened for recognizable credential patterns before recovery storage. Previously saved snapshots matching the filter are discarded from ProblemDelta's active stored recovery records on activation.
 
-Recovery is optional, bounded and local; ordinary eligible source snapshots are **not encrypted**. Turn off Recovery Snapshots and Change Tracking if you do not want source revision tracking, and use Clear History / Recovery to remove stored snapshots for the selected project. These safeguards do not guarantee detection of every secret hidden in ordinary source code, do not securely erase historical operating-system backups, and do not interpret every project's `.gitignore` rules. The filename `.gitignore` itself is protected.
+Local analysis and automatic shell capture require workspace trust for the stronger analyzers. Recognizable secret-bearing source is excluded from local prediction and recovery. Recovery is optional, bounded and local; ordinary eligible source snapshots are **not encrypted**. Turn off Recovery Snapshots and Change Tracking if you do not want source revision tracking, and use Clear History / Recovery to remove stored snapshots for the selected project. These safeguards do not guarantee detection of every secret hidden in ordinary source code, do not securely erase historical operating-system backups, and do not interpret every project's `.gitignore` rules. The filename `.gitignore` itself is protected.
 
 Terminal monitoring processes supported command output locally, which may contain sensitive information printed by your own commands. It is not a guarantee that every secret in terminal output will be recognized. The AI prompt generator never contacts an AI service; optional code context and browser searches are explicitly user-initiated. Review generated prompts, copied reports and search terms before sharing them with any third party.
 
@@ -66,7 +66,7 @@ Terminal monitoring processes supported command output locally, which may contai
 
 ### 📥 1. Install and open a project folder
 
-- In VS Code, click **Extensions** (`Ctrl+Shift+X` on Windows/Linux, `Cmd+Shift+X` on macOS). Search for **ProblemDelta** by **Quicksilver**. For a local release, select `…` → **Install from VSIX** and choose the downloaded file. Use VS Code 1.93 or newer.
+- In VS Code, click **Extensions** (`Ctrl+Shift+X` on Windows/Linux, `Cmd+Shift+X` on macOS). Search for **ProblemDelta** by **Quicksilver**. For a local release, select `…` → **Install from VSIX** and choose the downloaded file. Use VS Code 1.93 or newer. For stronger Python prediction, have Python 3.10+ available locally (preferably selected in the Microsoft Python extension).
 - Click **File → Open Folder** and select the folder containing your code. Trust only folders you know are safe. Basic read-only analysis is available without trust; terminal monitoring, source snapshots and edits require trust.
 - Open a source file and check the language indicator. Install the usual language extension if needed (see the language table below). ProblemDelta augments these tools rather than replacing them.
 
@@ -82,7 +82,7 @@ Prefer to capture manually? Use the sidebar's **Capture baseline** button, or se
 
 ### 📊 4. Open the dashboard — even with zero errors
 
-Click **Open Dashboard** in the sidebar or run **ProblemDelta: Open Dashboard** from the Command Palette. The dashboard opens in its own editor tab. Keep it open beside your code to see problem counts, graph history, runtime records and project readiness. The project selector lets you switch between open projects and last-known summaries.
+Click **Dashboard** in the sidebar or run **ProblemDelta: Open Dashboard** from the Command Palette. The dashboard opens in its own editor tab. Keep it open beside your code to see problem counts, graph history, runtime records and project readiness. The project selector lets you switch between open projects and last-known summaries.
 
 ### 🛠️ 5. Save, investigate and verify
 
@@ -111,7 +111,7 @@ Each open workspace folder has its own baseline. Reopening a known folder does n
 
 **When it helps:** You maintain a website and a separate backend. Switch to the project you are working on instead of treating every issue as part of the same codebase. Use All projects for a summary.
 
-**How to use:** Click Open Dashboard in the sidebar. Choose a project, then select a tab below.
+**How to use:** Click Dashboard in the sidebar. Choose a project, then select a tab below.
 
 | Tab | What you can do |
 |---|---|
@@ -129,7 +129,7 @@ Select **All projects** or a specific project from the selector. Archived projec
 
 **When it helps:** A project has several existing warnings, but you want to concentrate on a newly reported error or a recurring failure.
 
-Open **Problems**, search for a file or error message, and filter by severity or evidence source. Use **Open** to jump to a mapped source line. **Toggle focus** emphasizes new observations; use the Existing filter or Smart Fix tab to work on earlier problems. **Ignore** hides a selected occurrence in ProblemDelta; **Ignore category** hides matching diagnostic types. Unignore them later without changing your source or suppressing VS Code's own diagnostics.
+Open **Problems**, search for a file or error message, and filter by severity or evidence source. Use **Go to code** to jump to a mapped source line. **Focus new** emphasizes new observations; use the Existing filter or Smart Fix tab to work on earlier problems. **Ignore** hides a selected occurrence in ProblemDelta; **Ignore category** hides matching diagnostic types. Unignore them later without changing your source or suppressing VS Code's own diagnostics.
 
 Estimated impact and evidence labels help distinguish confirmed runtime failures from potential risks. Related observations can be grouped by probable root cause, with duplicate evidence correlation and recurrence tracking. These estimates help prioritize investigation; they are not guarantees.
 
@@ -137,7 +137,7 @@ Estimated impact and evidence labels help distinguish confirmed runtime failures
 
 **When it helps:** A compiler reports an undefined name or a missing dependency and you are unsure what to investigate first. The explanation distinguishes likely causes from confirmed evidence.
 
-Use **Explain** on a new, existing, predicted or runtime problem. Switch explanation mode for plain-language guidance or additional technical diagnostic information. The offline rule catalog supplies probable causes, investigation steps and verification advice for 112 categories; unmatched messages receive general guidance instead of an invented correction.
+Use **Explain** on a new, existing, predicted or runtime problem. Switch explanation mode for plain-language guidance or additional technical diagnostic information. The offline rule catalog supplies guidance for 112 categories. When a named error, interpreter suggestion or nearby source provides stronger evidence, the explanation names the actual symbol and gives a concrete next step. General guidance is a fallback, not a fabricated fix.
 
 ### 💡 4. Smart Fix — preview, apply, undo and verify
 
@@ -145,24 +145,24 @@ Use **Explain** on a new, existing, predicted or runtime problem. Switch explana
 
 On a saved affected line, press **Ctrl+.** (macOS: Cmd+.) or use the native lightbulb if VS Code displays it. ProblemDelta contributes actions to preview a fix, explain the cause, copy a detailed AI prompt, search online or ignore the observation. It does not guarantee an icon at every cursor location; VS Code controls the menu.
 
-The local rule engine proposes small edits in selected cases (spelling, indentation, whitespace, Python block punctuation, strict JSON trailing commas, selected HTML/CSS/YAML cases). Existing language providers can supply further single-file text edits. Commands, resource operations and multi-file provider edits are not applied by ProblemDelta. Every correction is previewed in a diff and confirmed. If the source changes while reviewing, the correction is refused. Use Ctrl+Z, Undo Last Smart Fix or a recovery snapshot as appropriate. Recheck diagnostics and run focused tests; no test is run automatically.
+The local engine uses saved-source evidence and, when present, the compiler or interpreter’s own “Did you mean” suggestion. It can propose exact-token corrections for names, selected keywords and known members, as well as existing punctuation and configuration fixes. A correction is offered only if it still matches the source; uncertain suggestions remain reviewable. Existing language providers can supply further single-file text edits. Commands, resource operations and multi-file provider edits are not applied by ProblemDelta. Every correction is previewed in a diff and confirmed. If the source changes while reviewing, the correction is refused. Use Ctrl+Z, Undo Last Smart Fix or a recovery snapshot as appropriate. Recheck diagnostics and run focused tests; no test is run automatically.
 
 
-![Current Smart Fix view showing a generic name mismatch, probable cause, investigation steps and available actions](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-smart-fix.png)
+![Current Smart Fix view showing a generic name mismatch, probable cause, investigation steps and available actions](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v050-smart-fix.png)
 
 *Current Smart Fix webview, rendered using a neutral sample issue produced by the local prediction engine.*
 
 ![Original Smart Fix illustrated walkthrough](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/smart-fix.png)
 
-*Original v0.3.2 Smart Fix illustration, retained unchanged to show the familiar explanation, preview and undo workflow. Earlier editor decorations and dialogs differ from the quiet defaults in v0.4.2.*
+*Original v0.3.2 Smart Fix illustration, retained unchanged to show the familiar explanation, preview and undo workflow. Earlier editor decorations and dialogs differ from the quiet defaults in v0.5.0.*
 
 #### 💡 Native VS Code Lightbulb / Quick Fix
 
-Place the cursor on a saved line with a ProblemDelta observation and press **Ctrl+.** (Windows/Linux) or **Cmd+.** (macOS). The native Quick Fix menu can offer ProblemDelta actions alongside actions from your usual language extension. Choose **ProblemDelta: Preview Smart Fix** to review a correction rather than applying one immediately. If no edit is suitable, choose Explain probable cause, Copy detailed AI prompt, Search for this error or Ignore this issue.
+Place the cursor on a saved line with a ProblemDelta observation and press **Ctrl+.** (Windows/Linux) or **Cmd+.** (macOS). The native Quick Fix menu can offer a named correction when one is available, as well as ProblemDelta actions alongside actions from your usual language extension. Choose **ProblemDelta: Preview Smart Fix** to review a correction rather than applying one immediately. If no edit is suitable, choose Explain probable cause, Copy detailed AI prompt, Search for this error or Ignore this issue.
 
-![Illustrated native Quick Fix menu with the five ProblemDelta action labels](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-lightbulb.png)
+![Earlier illustrated native Quick Fix menu with the five ProblemDelta action labels](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-lightbulb.png)
 
-*Illustrated native editor workflow using the actual action labels registered by ProblemDelta; not a live desktop screenshot. VS Code controls when the lightbulb is visible. Actions depend on the saved issue and enabled settings.*
+*Earlier v0.4.2 illustration of the native editor workflow, not a live desktop screenshot. v0.5.0 can additionally offer a named, evidence-based correction as described above. VS Code controls when the lightbulb is visible.*
 
 ### 🤖 5. AI Fix Prompt & online search — no paid AI API
 
@@ -177,19 +177,23 @@ For unknown errors, choose Search online. Review the proposed redacted query, th
 
 *Original illustrated prompt workflow (v0.3.2). Current prompts add problem-specific evidence, locally inferred causes, alternative fixes and verification guidance.*
 
-![Current offline prompt excerpt with evidence, probable cause and verification](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-ai-prompt.png)
+![Earlier offline prompt excerpt with evidence, probable cause and verification](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-ai-prompt.png)
 
-*Illustrated excerpt generated by the current local prompt engine, using demonstration data.*
+*Earlier v0.4.2 prompt illustration, using demonstration data. The refined engine adds more specific local evidence and correction candidates when available.*
 
 ### 🖥️ 6. Runtime, terminal & stack traces
 
 **When it helps:** Your editor shows no problems but the application fails when you run it. Runtime records provide a separate source of evidence.
 
-**Use it:** Run a program in a supported VS Code integrated terminal in a trusted workspace. After execution ends, open the **Runtime** tab to inspect recorded failures, jump to a mapped source location, and review fixes or explanations. For missing automatic capture, copy the output and run **ProblemDelta: Analyze Terminal or Test Output**. Use **Clear runtime** or an output baseline to start a fresh comparison.
+**Use it:** In a trusted workspace, run a command in a shell-integrated VS Code terminal. ProblemDelta consumes the output stream as it arrives and reports complete recognizable failures, then adds the exit status when available. Open **Runtime** to inspect the failure and jump to a mapped line. Supported debug-adapter output is also considered.
 
-![Runtime tab showing a Python NameError, exit code, stack frame and fix actions](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-runtime.png)
+**If the normal Run button does not expose its output:** check the readiness indicator. Open a saved local Python or JavaScript file, click **Run monitored** in ProblemDelta (or choose **ProblemDelta: Run with ProblemDelta Monitoring** / the editor title play action), and confirm. The managed terminal runs the saved file, captures stdout/stderr directly, and does not require copying the traceback or shell integration. Python uses a usable selected interpreter or local launcher; JavaScript uses Node.js on PATH. It runs with the project folder as the working directory. Basic line input and Ctrl+C are supported; interactive TTY-specific tools should use the normal terminal. This is an explicit run, not automatic execution or a replacement for every debugger/task.
 
-*v0.4.2 webview rendered from actual dashboard code with a sample traceback parsed by the local terminal engine.*
+Use **Clear runtime** or an output baseline to start fresh. A successful repeat of a matching captured command removes its older runtime records; a successful run is not proof that every code path is fixed. Manual pasted-output analysis remains available as a last resort.
+
+![Runtime tab showing a Python NameError, exit code, stack frame and fix actions](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v050-runtime.png)
+
+*v0.5.0 webview rendered from actual dashboard code with a sample traceback parsed by the local terminal engine.*
 
 ### 🧪 7. Test failures & dependency problems
 
@@ -199,11 +203,11 @@ Supported terminal output can reveal failed tests, compiler/linker failures and 
 
 ### 🔮 8. Predictive checks & quiet editing
 
-**When it helps:** You finish editing a configuration file or a source file and want a quick check before running it. Save and select Preflight scan. For example, selected checks can flag invalid JSON, JavaScript/TypeScript syntax, an obvious name mismatch or a literal zero denominator. Predictions are advisory, not a guarantee.
+**When it helps:** You finish editing a configuration file or a source file and want a quick check before running it. Save and select Preflight scan. For Python, a usable local interpreter parses the saved source with its AST and symbol tables, without importing or running the project. It detects unresolved names, selected standard-library/member spelling errors, invalid syntax, simple use-before-assignment and selected literal/argument failures. The bundled member index is version-dependent; dynamic or third-party modules are not treated as known. A selected Python interpreter or Python on PATH is required for this stronger analysis; basic rules and language-provider diagnostics remain available otherwise. For JavaScript/TypeScript, the bundled TypeScript parser and bounded single-file semantic checker use packaged standard declarations. Across the other supported languages, the contextual checker recognizes selected misspelled keywords, known APIs and nearby names, structural mistakes, and recognizable literal failures. For trusted workspaces with local tools on PATH, it also uses isolated checks from the JDK, Clang/GCC, gofmt, PHP and Ruby. These checks do not execute project code or resolve project dependencies. Predictions are advisory, not whole-program verification.
 
 Core features default to enabled. Extra highlights, inline messages and popup notifications default to off. Quiet Editing holds previously observed ProblemDelta diagnostics for dirty files until save or explicit preflight; normal language-provider squiggles are independent of ProblemDelta. Optional failure notifications are only for completed failed terminal commands. Existing explicit VS Code settings override new defaults; check the Settings tab after upgrading.
 
-Terminal monitoring observes bounded output of newly started shell-integrated commands in trusted workspaces. It cannot retroactively read all scrollback, capture every debugger/output channel, or guarantee coverage for shells and task runners lacking shell integration. Terminal matches stay in session memory; summaries contain counts. No source is executed or uploaded. See Safety & Privacy above for mandatory sensitive-file exclusions, local recovery storage and its limitations.
+Terminal monitoring observes bounded output of newly started shell-integrated commands and supported debug-adapter output in trusted workspaces. It cannot retroactively read scrollback or intercept every third-party terminal/task runner. The explicitly selected monitored run can capture local Python/JavaScript without shell integration. Terminal matches stay in session memory; summaries contain counts. Static analysis never runs source; the monitored run executes only after user confirmation. No automatic source upload occurs. See Safety & Privacy above for mandatory sensitive-file exclusions, local recovery storage and its limitations.
 
 ### 🎨 9. Optional inline highlighting & alerts
 
@@ -215,7 +219,7 @@ Enable Highlight and Inline Message in Settings if you prefer visible saved-line
 
 **When it helps:** You saved an edit that introduced new diagnostics, or pasted a suggested correction that did not work. Open History to review the changed lines/counts, or Recovery to preview an eligible earlier revision. Choose Preview / restore, inspect the diff and confirm only when you want the change.
 
-![Current History tab showing saved changes and diagnostic timeline](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-history.png)
+![Current History tab showing saved changes and diagnostic timeline](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v050-history.png)
 
 *Current History webview with sample revision data.*
 
@@ -224,9 +228,9 @@ Snapshots retain up to 30 eligible observed file revisions per project, with a c
 Reset Dashboard clears activity history and runtime records, preserving baseline, ignores and snapshots. Reset Baseline starts a new comparison. Reset Project resets current tracking and preserves source snapshots/checkpoints. Reset All clears archived summaries and resets open projects. Clear History / Recovery deletes the selected projects' saved history, diagnostic checkpoints and snapshots after confirmation. No reset deletes project source.
 
 
-![Recovery tab showing a captured file revision and preview restore action](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-recovery.png)
+![Recovery tab showing a captured file revision and preview restore action](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v050-recovery.png)
 
-*v0.4.2 dashboard rendered with an example recovery record; source restoration still requires review and confirmation.*
+*v0.5.0 dashboard rendered with an example recovery record; source restoration still requires review and confirmation.*
 
 ### 🔀 11. Git checkpoints
 
@@ -261,7 +265,24 @@ Python, JavaScript, TypeScript, Java, C, C++, C#, Rust, Go, HTML, CSS, PHP, Ruby
 | 📋 JSON / YAML | Built-in JSON support / YAML extension |
 | 🗃️ SQL | Compatible SQL dialect extension |
 
-These are the same 17 target languages, grouped for readability, not individually certified full analyzers.
+These are the same 17 target languages, grouped for readability. Coverage varies by language and installed tooling. ProblemDelta never interprets an empty problem list as proof that a project is correct.
+
+### 🧠 Standalone analysis coverage
+
+| Language | Offline local checks | Additional local tool, when installed |
+| --- | --- | --- |
+| Python | AST/scope, syntax, known members, calls and selected runtime risks | Python 3.10+ |
+| JavaScript / TypeScript | Bundled syntax and single-file semantic checks, known standard declarations | None required for bundled checker |
+| Java | Common API/keyword/nearby-name checks, delimiters, literal failures | JDK 11+ in-memory compiler parse/attribution |
+| C / C++ | Common API/keyword/name checks and selected structural/literal errors | Clang or GCC syntax/type checks for isolated eligible files |
+| C# / Rust / Dart | Common known-member, spelling, nearby-name, structural and selected literal checks | Normal VS Code language provider for deeper syntax/types |
+| Go | Common imported-package/member and nearby-name checks | gofmt parser; full types require Go provider |
+| PHP / Ruby | Selected functions, methods, structural or literal failures | PHP lint / Ruby syntax check |
+| HTML / CSS | Selected tag, attribute, nesting, property and value checks | Built-in language provider for broader standards coverage |
+| JSON / YAML | Strict JSON/JSONC parsing and duplicate keys; selected YAML block/indentation checks | YAML provider for full grammar/schema |
+| SQL | Selected keyword, missing-clause and delimiter checks | Dialect-aware provider for database/schema validation |
+
+The extra local native checks run on eligible saved files in trusted workspaces; they do not install tools, invoke project build scripts, load project plugins, run project code or resolve external dependencies. C/C++ files with project includes or complex preprocessor directives skip the isolated compiler check for safety. Large files are bounded. Native tool versions, library types and dynamic behavior can vary, so normal language extensions remain recommended. Source corrections are always reviewable. No new language has been added.
 
 ## ⚙️ Settings — customise your experience
 
@@ -270,9 +291,9 @@ These are the same 17 target languages, grouped for readability, not individuall
 Open ProblemDelta Dashboard → Settings, or use VS Code Settings and search `problemdelta`. The dashboard uses user-level settings; workspace overrides take precedence. The [feature reference](https://github.com/itzQuicksilver/ProblemDelta/blob/main/FEATURES.md) contains the individual switches and command list. Existing shortcuts Alt+Shift+F8 and Alt+Shift+F7 navigate new diagnostics.
 
 
-![Dashboard feature switches for automatic baseline, terminal monitoring, prediction, Smart Fix and more](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v042-settings.png)
+![Dashboard feature switches for automatic baseline, terminal monitoring, prediction, Smart Fix and more](https://raw.githubusercontent.com/itzQuicksilver/ProblemDelta/main/media/previews/v050-settings.png)
 
-*Excerpt from the v0.4.2 Settings webview rendered with the actual default feature values; scroll to see the remaining switches and reset controls.*
+*Excerpt from the v0.5.0 Settings webview rendered with the actual default feature values; scroll to see the remaining switches and reset controls.*
 
 | Default experience | Configuration |
 | --- | --- |
@@ -285,7 +306,7 @@ Open ProblemDelta Dashboard → Settings, or use VS Code Settings and search `pr
 ## 🧯 Troubleshooting and first-use checklist
 
 - **Zero reports but code fails:** save, run Preflight Scan, check native Problems and language-service readiness; inspect Runtime or paste output. Zero does not establish correctness.
-- **No automatic runtime capture:** use a supported integrated terminal with shell integration enabled, workspace trust, a recent VS Code version and a command started after activation. Try a newly opened terminal. Use the paste fallback.
+- **No automatic runtime capture:** check the readiness indicator and enable VS Code terminal shell integration. Open a new integrated terminal. If the regular Run button still cannot expose its output, select **Run monitored** for a saved local Python or JavaScript file. Manual paste is the last fallback.
 - **No native lightbulb:** select the affected saved line and press Ctrl+.; check feature settings and VS Code's lightbulb setting.
 - **A predicted risk is wrong:** ignore that occurrence or category. Predictions are not confirmed failures.
 - **No suitable fix:** use the explanation, evidence-specific AI prompt, browser search or language provider tools. Do not apply a speculative change blindly.
@@ -293,7 +314,7 @@ Open ProblemDelta Dashboard → Settings, or use VS Code Settings and search `pr
 
 ## ❓ Frequently asked questions
 
-**Does ProblemDelta use AI in the extension?** No. It uses offline diagnostic rules and available editor tooling. AI prompts are composed locally and you choose whether to share them.
+**Does ProblemDelta use AI in the extension?** No. It uses offline diagnostic rules, local language analysis and available editor tooling. AI prompts are composed locally and you choose whether to share them.
 
 **Will it stop my code from running?** No. Predictions, runtime records and Smart Fix suggestions are advisory. Save or use Preflight scan before running.
 
@@ -305,7 +326,7 @@ Open ProblemDelta Dashboard → Settings, or use VS Code Settings and search `pr
 
 ## 📥 Installation, development and licence
 
-Run `npm test` with Node.js 18+ (Node 22 used for this build). No runtime npm install is required. TypeScript 5.8.3 is bundled under its original licence and notices. See [CONTRIBUTING.md](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CONTRIBUTING.md), [PUBLISHING.md](https://github.com/itzQuicksilver/ProblemDelta/blob/main/PUBLISHING.md), [LICENSE](https://github.com/itzQuicksilver/ProblemDelta/blob/main/LICENSE) and [verification notes](https://github.com/itzQuicksilver/ProblemDelta/blob/main/RELEASE-REPORT.md).
+Run `npm test` with Node.js 18+ and a usable Python 3.10+ interpreter (Node 22 and Python 3.13 used for this build). No runtime npm install is required. TypeScript 5.8.3 and its standard declarations are bundled under the original licence and notices. The Python AST helper uses Python’s standard library only. See [CONTRIBUTING.md](https://github.com/itzQuicksilver/ProblemDelta/blob/main/CONTRIBUTING.md), [PUBLISHING.md](https://github.com/itzQuicksilver/ProblemDelta/blob/main/PUBLISHING.md), [LICENSE](https://github.com/itzQuicksilver/ProblemDelta/blob/main/LICENSE) and [verification notes](https://github.com/itzQuicksilver/ProblemDelta/blob/main/RELEASE-REPORT.md).
 
 ## 💙 The original ProblemDelta — where it began
 
